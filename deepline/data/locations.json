@@ -1,0 +1,262 @@
+{
+  "weather": [
+    { "id": "clear",    "name": "Clear",    "biteMult": 1.00, "noise": 0.00, "visibility": "Excellent", "sight": 5, "speedMult": 1.00, "hullDamage": 0, "description": "Bright sun, glassy water." },
+    { "id": "overcast", "name": "Overcast", "biteMult": 0.85, "noise": 0.02, "visibility": "Good",      "sight": 4, "speedMult": 1.00, "hullDamage": 0, "description": "Grey skies. Fish feel bolder in the dim light." },
+    { "id": "rain",     "name": "Rain",     "biteMult": 0.75, "noise": 0.05, "visibility": "Moderate",  "sight": 3, "speedMult": 0.90, "hullDamage": 0, "description": "Rain dimples the surface and stirs up food." },
+    { "id": "fog",      "name": "Fog",      "biteMult": 0.95, "noise": 0.01, "visibility": "Poor",      "sight": 1, "speedMult": 0.75, "hullDamage": 0, "description": "A thick fog muffles everything. Navigate with care." },
+    { "id": "storm",    "name": "Storm",    "biteMult": 0.65, "noise": 0.12, "visibility": "Very poor", "sight": 2, "speedMult": 0.60, "hullDamage": 4, "description": "Heavy swell. The line jerks with every wave, and the sea batters your hull." }
+  ],
+  "regions": [
+    {
+      "id": "pelican_bay",
+      "name": "Pelican Bay",
+      "marker": "P",
+      "pos": [5, 9],
+      "radius": 2,
+      "description": "A sheltered harbour bay with an old pier, a kelp forest and a deep shipping channel that opens onto the continental shelf.",
+      "rumour": "Fishermen in the tavern talk of a warm coral coast far to the south-east, of ice fields to the north, and of a bell that tolls over deep water.",
+      "services": ["market", "tackle", "fuel", "shipwright", "boats", "workshop"],
+      "fuelPrice": 2.0,
+      "repairPrice": 3,
+      "weather": { "clear": 35, "overcast": 30, "rain": 15, "fog": 12, "storm": 8 },
+      "demand": { "sand_goby": 0.8, "bay_perch": 0.9, "striped_bass": 1.15, "pelican_halibut": 0.9 },
+      "map": [
+        "▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓",
+        "▓▓▓▓▓ ⌂ PELICAN TOWN ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓",
+        "▓▓▓▓▓▓▓▓══╦══▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒▒▒▓▓▓▓▓▓▓▓",
+        "▓▓▓▓▓▓░░░░║A░░░░░▓▓▓▓▓▓▓▓▓▓▓▒▒▒░░░▒▓▓▓▓▓▓▓",
+        "▓▓▓▓░░░░░░░░░░░░░░░░▓▓▓▓▒▒▒░░░░░░░░▒▒▓▓▓▓▓",
+        "▓▓▓░░░░~~~~~~~~~░░░░░░░░░░░░░♣♣♣♣B░░░▒▓▓▓▓",
+        "▓▓░░░~~~~~~~~~~~~~~~~░░░░░░♣♣♣♣♣♣♣░░░░▒▓▓▓",
+        "▓░░~~~~~~~≈≈≈≈≈≈C≈≈≈~~~~~░░░♣♣♣♣░░░░░░░▒▓▓",
+        "░░~~~~~~≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈~~~~~~~░░░░░░░░░░░░",
+        "~~~~~≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈~~~~~~~~~~~~~~~~",
+        "≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈D≈≈≈≈≈≈≈≈",
+        "≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈"
+      ],
+      "spots": [
+        {
+          "id": "old_pier", "name": "Old Pier", "marker": "A", "habitat": "pier",
+          "depth": [0.5, 8], "castDistance": [8, 25],
+          "description": "Barnacled pilings and the shade beneath the boards. Shallow and forgiving."
+        },
+        {
+          "id": "kelp_forest", "name": "Kelp Forest", "marker": "B", "habitat": "kelp",
+          "depth": [1, 15], "castDistance": [10, 30],
+          "description": "Swaying kelp towers full of crabs, wrasse and things that hide."
+        },
+        {
+          "id": "harbor_channel", "name": "Harbour Channel", "marker": "C", "habitat": "channel",
+          "depth": [5, 30], "castDistance": [15, 40],
+          "description": "The dredged shipping lane. Deeper water and bigger fish."
+        },
+        {
+          "id": "outer_shelf", "name": "Outer Shelf", "marker": "D", "habitat": "shelf",
+          "depth": [15, 60], "castDistance": [25, 55],
+          "requires": { "lineLength": 120 },
+          "description": "Where the bay drops away to open sea. You'll need line to spare."
+        }
+      ]
+    },
+    {
+      "id": "coral_coast",
+      "name": "Coral Coast",
+      "marker": "C",
+      "pos": [44, 16],
+      "radius": 2,
+      "description": "Turquoise lagoons and sprawling coral gardens along a sun-baked southern shore. The reef ends at a sheer blue drop-off.",
+      "rumour": "Reef divers whisper about a grouper the size of a cow that guards the deepest coral heads.",
+      "services": ["market", "tackle", "fuel", "shipwright"],
+      "fuelPrice": 2.6,
+      "repairPrice": 4,
+      "weather": { "clear": 50, "overcast": 20, "rain": 18, "fog": 2, "storm": 10 },
+      "demand": { "sergeant_damsel": 0.8, "rainbow_parrotfish": 0.9, "glacier_salmon": 1.4, "arctic_char": 1.3, "frost_halibut": 1.3 },
+      "map": [
+        "≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈",
+        "≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈C≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈",
+        "≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈",
+        "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+        "~~~♣♣♣~~~~♣♣♣♣♣~~~~B~~♣♣♣♣~~~~♣♣♣~~~~~~~~~",
+        "░░░♣♣♣♣░░♣♣♣♣♣♣░░░░░░♣♣♣♣♣░░♣♣♣♣░░░░░░░░░░",
+        "░░░░░░░░░░░░░░░░░░A░░░░░░░░░░░░░░░░░░░░░░░",
+        "░░░░░░░░░▓▓▓▓░░░░░░░░░░░░░▓▓▓░░░░░░░░░░░░░",
+        "▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓ ⌂ CORAL TOWN ▓▓▓▓▓▓▓▓▓▓▓▓▓",
+        "▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓"
+      ],
+      "spots": [
+        {
+          "id": "turquoise_lagoon", "name": "Turquoise Lagoon", "marker": "A", "habitat": "lagoon",
+          "depth": [0.5, 6], "castDistance": [10, 35],
+          "description": "Knee-deep flats of white sand. Fast fish cruise the shallows."
+        },
+        {
+          "id": "coral_gardens", "name": "Coral Gardens", "marker": "B", "habitat": "reef",
+          "depth": [3, 18], "castDistance": [10, 30],
+          "description": "A riot of colour. Every crevice hides something with teeth."
+        },
+        {
+          "id": "blue_dropoff", "name": "Blue Drop-off", "marker": "C", "habitat": "dropoff",
+          "depth": [20, 90], "castDistance": [25, 60],
+          "requires": { "lineLength": 150 },
+          "description": "The reef wall plunges into indigo. Pelagic hunters patrol the edge."
+        }
+      ]
+    },
+    {
+      "id": "frozen_expanse",
+      "name": "Frozen Expanse",
+      "marker": "F",
+      "pos": [30, 1],
+      "radius": 2,
+      "description": "A lonely polynya of open water ringed by pack ice. A research outpost keeps a fuel tank and a fish buyer.",
+      "rumour": "The outpost crew swear the aurora wakes something in the fjord — a pike as long as a canoe.",
+      "services": ["market", "fuel"],
+      "fuelPrice": 4.0,
+      "repairPrice": 6,
+      "weather": { "clear": 20, "overcast": 35, "rain": 5, "fog": 25, "storm": 15 },
+      "demand": { "polar_cod": 0.8, "golden_mahi": 1.5, "rainbow_parrotfish": 1.4, "coral_grouper": 1.4, "bonefish": 1.3 },
+      "map": [
+        "********************************************",
+        "*****  ⌂ AURORA OUTPOST  *******************",
+        "*****▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓***~~~~~~~~*********",
+        "****░░░░A░░░░░░░░░░░░░░░~~~~~≈≈≈≈~~~~*******",
+        "***░░░░░░░░░░░░░░░░░░~~~~~≈≈≈≈≈≈≈≈≈≈~~~~****",
+        "**░░░░▓▓▓▓B▓▓▓░░░░~~~~~≈≈≈≈≈≈≈C≈≈≈≈≈≈~~~****",
+        "***░░░▓▓▓▓▓▓▓▓░░░~~~~≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈~~~*****",
+        "*****░░░░░░░░░░░~~~~~~~~~~~≈≈≈≈≈~~~~~*******",
+        "********************************************"
+      ],
+      "spots": [
+        {
+          "id": "ice_holes", "name": "Ice Holes", "marker": "A", "habitat": "ice_hole",
+          "depth": [4, 30], "castDistance": [4, 12],
+          "description": "Augered holes on the shore ice. Drop your line straight down."
+        },
+        {
+          "id": "glacier_fjord", "name": "Glacier Fjord", "marker": "B", "habitat": "fjord",
+          "depth": [10, 60], "castDistance": [15, 40],
+          "description": "A narrow arm of black water under a groaning blue glacier."
+        },
+        {
+          "id": "floe_edge", "name": "Floe Edge", "marker": "C", "habitat": "floe",
+          "depth": [30, 120], "castDistance": [30, 60],
+          "requires": { "lineLength": 220 },
+          "description": "Where the ice breaks into open sea. Giants of the cold deep feed here."
+        }
+      ]
+    },
+    {
+      "id": "sunken_frontier",
+      "name": "Sunken Frontier",
+      "marker": "S",
+      "pos": [47, 9],
+      "radius": 2,
+      "description": "Open ocean over a seamount littered with wrecks. No port, no help — bring fuel and room in the hold.",
+      "rumour": "Old salts claim the wreck of the treasure galleon is guarded by a grouper they call The Admiral.",
+      "services": [],
+      "weather": { "clear": 30, "overcast": 30, "rain": 15, "fog": 10, "storm": 15 },
+      "demand": {},
+      "map": [
+        "≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈",
+        "≈≈≈≈≈≈~~~~~~≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈",
+        "≈≈≈≈~~~╪~A~~~~≈≈≈≈≈≈≈≈≈≈≈≈~~~~~~≈≈≈≈≈≈≈≈≈≈",
+        "≈≈≈≈~~~~~~~~~~~≈≈≈≈≈≈≈≈≈~~~~╬~B~~≈≈≈≈≈≈≈≈≈",
+        "≈≈≈≈≈≈~~~~~~≈≈≈≈≈≈≈≈≈≈≈≈≈~~~~~~~~≈≈≈≈≈≈≈≈≈",
+        "≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈",
+        "≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈C≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈",
+        "≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈"
+      ],
+      "spots": [
+        {
+          "id": "shallow_wrecks", "name": "Shallow Wrecks", "marker": "A", "habitat": "wreck",
+          "depth": [8, 25], "castDistance": [15, 40],
+          "description": "Steel hulls slumped on the seamount's shoulder, alive with fish."
+        },
+        {
+          "id": "galleon_graveyard", "name": "Galleon Graveyard", "marker": "B", "habitat": "galleon",
+          "depth": [20, 45], "castDistance": [20, 45],
+          "description": "The ribs of old treasure ships. Big, territorial fish den in the hulls."
+        },
+        {
+          "id": "the_drop", "name": "The Drop", "marker": "C", "habitat": "abyss_edge",
+          "depth": [60, 150], "castDistance": [30, 60],
+          "requires": { "lineLength": 220 },
+          "description": "The seamount's flank falls away into the dark. Strange things rise at night."
+        }
+      ]
+    },
+    {
+      "id": "abyssal_trench",
+      "name": "Abyssal Trench",
+      "marker": "T",
+      "pos": [40, 10],
+      "radius": 2,
+      "description": "A rift in the sea floor eleven thousand metres deep, ringed by a permanent, towering swell. Nothing here has ever seen the sun.",
+      "rumour": "Deep-water crews tell of a serpent coiled in the trench, its scales like black glass. It rises only at night — and only to the smell of abyssal chum.",
+      "services": [],
+      "weather": { "clear": 25, "overcast": 30, "rain": 15, "fog": 15, "storm": 15 },
+      "demand": {},
+      "map": [
+        "≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈",
+        "≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈",
+        "≈≈≈≈≈≈≈≈≈≈▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒≈≈≈≈≈≈≈≈≈≈",
+        "≈≈≈≈≈≈≈▒▒▒░░░░░A░░░░░░░░░░░░░░░░▒▒▒≈≈≈≈≈≈≈",
+        "≈≈≈≈≈▒▒░░░░░░░░░░░░░░░░░░░░░░░░░░▒▒≈≈≈≈≈≈≈",
+        "≈≈≈≈▒░░░░░░          B          ░░░▒≈≈≈≈≈≈",
+        "≈≈≈≈≈▒▒░░░░░░░░░░░░░░░░░░░░░░░░░░▒▒≈≈≈≈≈≈≈",
+        "≈≈≈≈≈≈≈▒▒▒░░░░░░░░░░░░░░░░░░░░░░▒▒▒≈≈≈≈≈≈≈",
+        "≈≈≈≈≈≈≈≈≈≈▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒≈≈≈≈≈≈≈≈≈≈"
+      ],
+      "spots": [
+        {
+          "id": "trench_rim", "name": "Trench Rim", "marker": "A", "habitat": "trench_rim",
+          "depth": [150, 300], "castDistance": [30, 60],
+          "requires": { "lineLength": 300 },
+          "description": "The lip of the abyss, where the shelf crumbles into nothing."
+        },
+        {
+          "id": "hadal_gate", "name": "Hadal Gate", "marker": "B", "habitat": "hadal",
+          "depth": [400, 800], "castDistance": [30, 60],
+          "requires": { "lineLength": 600 },
+          "description": "Straight down into the dark. Only a pressure-rated line will reach."
+        }
+      ]
+    },
+    {
+      "id": "leviathans_grave",
+      "name": "Leviathan's Grave",
+      "marker": "L",
+      "pos": [52, 1],
+      "radius": 2,
+      "description": "A black lagoon walled in by ice, its floor paved with the bones of things far larger than ships.",
+      "rumour": "The oldest sailors say every leviathan comes here to die — and that the last of them, the Pale Matriarch, never left.",
+      "services": [],
+      "weather": { "clear": 30, "overcast": 25, "rain": 0, "fog": 35, "storm": 10 },
+      "demand": {},
+      "map": [
+        "******************************************",
+        "*******▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓*******",
+        "*****▓▓≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈▓▓*****",
+        "****▓≈≈≈A≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈▓****",
+        "****▓≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈B≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈▓****",
+        "*****▓▓≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈▓▓*****",
+        "*******▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓*******",
+        "******************************************"
+      ],
+      "spots": [
+        {
+          "id": "bone_field", "name": "Bone Field", "marker": "A", "habitat": "bone_field",
+          "depth": [60, 220], "castDistance": [25, 55],
+          "requires": { "lineLength": 300 },
+          "description": "Ribs like cathedral arches rise from the silt. Pale fish nest among them."
+        },
+        {
+          "id": "matriarchs_hollow", "name": "Matriarch's Hollow", "marker": "B", "habitat": "hollow",
+          "depth": [300, 650], "castDistance": [30, 60],
+          "requires": { "lineLength": 600 },
+          "description": "A sinkhole at the heart of the grave. Something enormous breathes down there."
+        }
+      ]
+    }
+  ]
+}

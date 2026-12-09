@@ -1,0 +1,10 @@
+{
+    "replace": false,
+    "values": [
+        "rubi-mod:ruby_block",
+        "rubi-mod:ruby_ore",
+        "rubi-mod:deepslate_ruby_ore",
+        "rubi-mod:resonance_sensor",
+        "rubi-mod:ruby_cell"
+    ]
+}

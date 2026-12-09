@@ -1,0 +1,38 @@
+{
+  "materials": [
+    { "id": "deep_scale",     "name": "Deep Scale",      "description": "A plate of iridescent scale from a great fish. Prized by gear-makers." },
+    { "id": "legend_bone",    "name": "Legend Bone",     "description": "A sliver of bone from a legendary fish, harder than steel." },
+    { "id": "abyssal_pearl",  "name": "Abyssal Pearl",   "description": "A black pearl from the gut of a hadal fish. It glows faintly — and the deep can smell it." },
+    { "id": "wyrm_scale",     "name": "Wyrm Scale",      "description": "Black glass scale from the Trench Wyrm, sharp enough to shave with." },
+    { "id": "storm_heart",    "name": "Storm Heart",     "description": "A fist-sized organ from the Stormcaller that crackles with static." },
+    { "id": "matriarch_tear", "name": "Matriarch's Tear","description": "A pearl the size of a skull. Proof that you ended the age of leviathans." }
+  ],
+  "items": [
+    { "id": "abyssal_chum",      "name": "Abyssal Chum",      "description": "A bucket of ground pearl and offal. Drawn up from miles below, a leviathan cannot resist it. Used up on each hunt." },
+    { "id": "leviathan_harpoon", "name": "Leviathan Harpoon", "description": "A deck-mounted harpoon gun with twelve barbed bolts per hunt. Required to face a leviathan." }
+  ],
+  "drops": [
+    { "rarity": "epic",      "material": "deep_scale",    "chance": 0.6 },
+    { "rarity": "legendary", "material": "legend_bone",   "chance": 1.0 },
+    { "rarity": "legendary", "material": "deep_scale",    "chance": 1.0 },
+    { "species": "barreleye",        "material": "abyssal_pearl", "chance": 0.35 },
+    { "species": "black_dragonfish", "material": "abyssal_pearl", "chance": 0.25 },
+    { "species": "trench_coelacanth", "material": "legend_bone",  "chance": 0.3 },
+    { "species": "grave_shark",       "material": "legend_bone",  "chance": 0.3 },
+    { "species": "hadal_snailfish",  "material": "abyssal_pearl", "chance": 0.08 }
+  ],
+  "recipes": [
+    { "id": "pressure_line", "kind": "gear", "slot": "line", "result": "pressure_line", "count": 1, "price": 8000,
+      "inputs": { "deep_scale": 3 }, "description": "A 650 m line strong enough for the hadal deep and the leviathans of the trench and storm." },
+    { "id": "leviathan_harpoon", "kind": "item", "result": "leviathan_harpoon", "count": 1, "price": 12000,
+      "inputs": { "deep_scale": 2, "legend_bone": 1 }, "description": "Bolts tipped with legend bone. Without it, no leviathan can be landed." },
+    { "id": "abyssal_chum", "kind": "item", "result": "abyssal_chum", "count": 1, "price": 1200,
+      "inputs": { "abyssal_pearl": 1 }, "description": "Summons a leviathan when the conditions are right." },
+    { "id": "wyrmscale_rod", "kind": "gear", "slot": "rod", "result": "wyrmscale_rod", "count": 1, "price": 15000,
+      "inputs": { "wyrm_scale": 2 }, "description": "The finest rod ever made, laminated in wyrm scale." },
+    { "id": "storm_reel", "kind": "gear", "slot": "reel", "result": "storm_reel", "count": 1, "price": 15000,
+      "inputs": { "storm_heart": 2 }, "description": "A reel whose drag is powered by a Stormcaller's heart." },
+    { "id": "leviathan_line", "kind": "gear", "slot": "line", "result": "leviathan_line", "count": 1, "price": 20000,
+      "inputs": { "wyrm_scale": 1, "storm_heart": 1 }, "description": "The only line that can hold the Pale Matriarch." }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+    "parent": "minecraft:block/cube_column",
+    "textures": {
+        "side": "rubi-mod:block/resonance_sensor_active",
+        "end": "rubi-mod:block/resonance_sensor_end"
+    }
+}

@@ -1,0 +1,59 @@
+{
+  "tileNm": 2,
+  "terrain": [
+    { "char": ".", "name": "Coastal water", "minTier": 1,
+      "spot": { "id": "sea_coastal", "name": "Coastal Waters", "marker": "~", "habitat": "coastal",
+                "depth": [4, 35], "castDistance": [15, 45],
+                "description": "Open coastal water away from any harbour. Roving schools pass through." } },
+    { "char": "~", "name": "Open ocean",    "minTier": 2,
+      "spot": { "id": "sea_pelagic", "name": "Blue Water", "marker": "≈", "habitat": "pelagic",
+                "depth": [10, 200], "castDistance": [25, 60], "requires": { "lineLength": 150 },
+                "description": "Bottomless blue far from land. Big ocean wanderers hunt here." } },
+    { "char": "*", "name": "Pack ice",      "minTier": 3 },
+    { "char": "=", "name": "Abyssal swell", "minTier": 4,
+      "spot": { "id": "sea_abyssal", "name": "Abyssal Swell", "marker": "≈", "habitat": "pelagic",
+                "depth": [40, 200], "castDistance": [30, 60], "requires": { "lineLength": 220 },
+                "description": "Mountainous swell over water miles deep. Only expedition hulls survive out here." } },
+    { "char": "#", "name": "Land",          "minTier": 99 }
+  ],
+  "seaEvents": [
+    { "id": "salvage", "chance": 0.015, "text": "You haul a floating crate aboard — salvage!", "money": [20, 140] },
+    { "id": "bottle",  "chance": 0.008, "text": "A corked bottle bobs past. There's a message inside!" }
+  ],
+  "chart": [
+    "#####***********************.....*****************=====*****",
+    "#####**********************.......***************=======****",
+    "#####***********************.....*****************=====*****",
+    "#######...~~~~~~*************...*************~~~~~~~=~......",
+    "#######...~~~~~~*****************************~~~~~~~~~......",
+    "#######...~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~...###",
+    "#######...~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~...###",
+    "#####.....~~~~~~~~~........~~~~~~~~~~~~~~~~~~~~~~~~~~~...###",
+    "#####.....~~~~~~~~~........~~~~~~~~~~=======~~~~~~~~~~...###",
+    "####......~~~~~~~~~........~~~~~~~~~=========~~~~~~~~~...###",
+    "#####....~~~~~~~~~~...##...~~~~~~~~~=========~~~~~~~~~...###",
+    "#####....~~~~~~~~~~...#....~~~~~~~~~=========~~~~~~~~~...###",
+    "######...~~~~~~~~~~........~~~~~~~~~~=======~~~~~~~~~~...###",
+    "######...~~~~~~~~~~........~~~~~~~~~~~~~~~~~~~~~~~~~~~...###",
+    "######...~~~~~~~~.....................~~~~~~~~~~~~~~~~...###",
+    "######...................................................###",
+    "#####.......................................................",
+    "#####...............###############.........................",
+    "############################################################",
+    "############################################################"
+  ],
+  "currents": [
+    { "name": "South Coast Drift",  "rect": [6, 15, 56, 17],  "vector": [2.0, 0.0] },
+    { "name": "West Coast Current", "rect": [5, 3, 9, 14],    "vector": [0.0, 1.5] },
+    { "name": "Mid-Ocean Gyre",     "rect": [10, 6, 54, 13],  "vector": [0.0, -1.2] },
+    { "name": "Polar Outflow",      "rect": [10, 3, 54, 5],   "vector": [1.0, 1.5] }
+  ],
+  "landmarks": [
+    { "id": "gannet_light",   "name": "Cape Gannet Lighthouse", "pos": [8, 4],   "reward": 40,  "xp": 30,  "description": "A whitewashed tower on the northern cape. Its beam reaches far out to sea." },
+    { "id": "gull_rock",      "name": "Gull Rock",              "pos": [23, 11], "reward": 60,  "xp": 40,  "description": "A guano-streaked stack crowded with screaming gulls." },
+    { "id": "whalebone_shoal","name": "Whalebone Shoal",        "pos": [36, 15], "reward": 80,  "xp": 50,  "description": "Bleached ribs of some enormous animal jut from the sandbar at low tide." },
+    { "id": "sentinel_berg",  "name": "The Sentinel",           "pos": [24, 5],  "reward": 120, "xp": 80,  "description": "A grounded iceberg the size of a cathedral, drifting nowhere for decades." },
+    { "id": "drowned_bell",   "name": "Drowned Bell Buoy",      "pos": [51, 12], "reward": 150, "xp": 90,  "description": "A rusted bell buoy tolling over deep water. Sailors say it marks a graveyard." },
+    { "id": "cinder_isle",    "name": "Cinder Isle",            "pos": [55, 4],  "reward": 150, "xp": 90,  "description": "A black volcanic islet steaming quietly at the edge of the ice." }
+  ]
+}

@@ -1,0 +1,159 @@
+{
+  "quests": [
+    {
+      "id": "wet_your_line", "title": "Wet Your Line",
+      "description": "The harbourmaster wants to see if you can actually catch anything.",
+      "objectives": [ { "type": "catch", "count": 5, "text": "Land 5 fish" } ],
+      "reward": { "money": 60, "xp": 50, "items": [ { "slot": "bait", "id": "shrimp", "count": 10 } ] }
+    },
+    {
+      "id": "a_proper_fish", "title": "A Proper Fish", "requires": ["wet_your_line"],
+      "description": "Anyone can catch a goby. Bring in something worth talking about.",
+      "objectives": [ { "type": "catch", "count": 1, "rarity": "uncommon", "text": "Land an uncommon (or rarer) fish" } ],
+      "reward": { "money": 100, "xp": 80 }
+    },
+    {
+      "id": "keepers_light", "title": "The Keeper's Light",
+      "description": "Old fishermen steer by the lighthouse on Cape Gannet, north of the bay. Go and find it.",
+      "objectives": [ { "type": "discover", "target": "gannet_light", "text": "Sight Cape Gannet Lighthouse" } ],
+      "reward": { "money": 80, "xp": 60 }
+    },
+    {
+      "id": "southern_waters", "title": "Southern Waters", "requires": ["a_proper_fish"],
+      "description": "The tavern talk is all about a warm coral coast to the south-east. Follow the coast and see for yourself.",
+      "objectives": [ { "type": "visit", "target": "coral_coast", "text": "Sail to the Coral Coast" } ],
+      "reward": { "money": 200, "xp": 150 }
+    },
+    {
+      "id": "pelican_pride", "title": "Pelican Pride", "giver": "pelican_bay", "turnIn": "pelican_bay",
+      "description": "The Pelican Bay angling club wants a bass worth mounting over the bar.",
+      "objectives": [ { "type": "catch", "count": 1, "species": "striped_bass", "minWeight": 5, "text": "Land a Striped Bass of 5 kg or more" } ],
+      "reward": { "money": 350, "xp": 150, "rep": { "pelican_bay": 60 } }
+    },
+    {
+      "id": "reef_survey", "title": "Reef Survey", "giver": "coral_coast", "turnIn": "coral_coast",
+      "description": "Coral Town's marine warden is counting fish on the reef and needs samples.",
+      "objectives": [
+        { "type": "catch", "count": 8, "region": "coral_coast", "text": "Land 8 fish at the Coral Coast" },
+        { "type": "catch", "count": 2, "species": "rainbow_parrotfish", "text": "Land 2 Rainbow Parrotfish" }
+      ],
+      "reward": { "money": 450, "xp": 200, "rep": { "coral_coast": 80 } }
+    },
+    {
+      "id": "deep_water_sailor", "title": "Deep-Water Sailor", "requires": ["southern_waters"],
+      "description": "A bell tolls over deep water east of the gyre, they say. Only a seaworthy hull will get you there.",
+      "objectives": [ { "type": "visit", "target": "sunken_frontier", "text": "Reach the Sunken Frontier" } ],
+      "reward": { "money": 500, "xp": 300 }
+    },
+    {
+      "id": "bell_tolls", "title": "For Whom the Bell Tolls",
+      "description": "Find the bell buoy that marks the wreck graveyard.",
+      "objectives": [ { "type": "discover", "target": "drowned_bell", "text": "Find the Drowned Bell Buoy" } ],
+      "reward": { "money": 250, "xp": 120 }
+    },
+    {
+      "id": "ice_breaker", "title": "Ice Breaker", "requires": ["deep_water_sailor"],
+      "description": "Somewhere inside the northern pack ice is a research outpost. Getting there takes a reinforced bow.",
+      "objectives": [ { "type": "visit", "target": "frozen_expanse", "text": "Break through to the Frozen Expanse" } ],
+      "reward": { "money": 1500, "xp": 600 }
+    },
+    {
+      "id": "outpost_research", "title": "Outpost Research", "giver": "frozen_expanse", "turnIn": "frozen_expanse",
+      "description": "The Aurora Outpost biologists need specimens of the strangest fish under the ice.",
+      "objectives": [
+        { "type": "catch", "count": 1, "species": "crystal_icefish", "text": "Land a Crystal Icefish" },
+        { "type": "catch", "count": 1, "species": "frost_halibut", "text": "Land a Frost Halibut" }
+      ],
+      "reward": { "money": 2500, "xp": 800, "rep": { "frozen_expanse": 150 } }
+    },
+    {
+      "id": "wreck_salvor", "title": "Wreck Salvor", "giver": "coral_coast", "turnIn": "coral_coast", "requires": ["deep_water_sailor"],
+      "description": "A Coral Town restaurateur will pay well for wreck fish — if they arrive in good shape.",
+      "objectives": [
+        { "type": "catch", "count": 3, "species": "wreck_barracuda", "text": "Land 3 Wreck Barracuda" },
+        { "type": "catch", "count": 2, "species": "greater_amberjack", "text": "Land 2 Greater Amberjack" }
+      ],
+      "reward": { "money": 1200, "xp": 400, "rep": { "coral_coast": 100 } }
+    },
+    {
+      "id": "collector_1", "title": "Collector I",
+      "description": "Start a proper bestiary.",
+      "objectives": [ { "type": "bestiary", "count": 10, "text": "Discover 10 species" } ],
+      "reward": { "money": 250, "xp": 150 }
+    },
+    {
+      "id": "collector_2", "title": "Collector II", "requires": ["collector_1"],
+      "description": "Your bestiary is the talk of the docks. Keep going.",
+      "objectives": [ { "type": "bestiary", "count": 20, "text": "Discover 20 species" } ],
+      "reward": { "money": 900, "xp": 400 }
+    },
+    {
+      "id": "collector_3", "title": "Collector III", "requires": ["collector_2"],
+      "description": "Only a handful of anglers have ever charted so many species.",
+      "objectives": [ { "type": "bestiary", "count": 35, "text": "Discover 35 species" } ],
+      "reward": { "money": 4000, "xp": 1500 }
+    },
+    {
+      "id": "heavyweight", "title": "Heavyweight", "requires": ["a_proper_fish"],
+      "description": "Land a fish that outweighs a grown man.",
+      "objectives": [ { "type": "catch", "count": 1, "minWeight": 80, "text": "Land a fish of 80 kg or more" } ],
+      "reward": { "money": 1500, "xp": 500 }
+    },
+    {
+      "id": "legend_hunter", "title": "Legend Hunter", "requires": ["a_proper_fish"],
+      "description": "Every port has its legend. Catch one.",
+      "objectives": [ { "type": "catch", "count": 1, "rarity": "legendary", "text": "Land a legendary fish" } ],
+      "reward": { "money": 5000, "xp": 1500 }
+    },
+
+    {
+      "id": "deep_charts", "title": "The Deep Charts", "requires": ["ice_breaker"],
+      "description": "Mid-ocean, a ring of monstrous swell marks a trench no chart has ever sounded. You'll need an expedition ship to cross it.",
+      "objectives": [ { "type": "visit", "target": "abyssal_trench", "text": "Reach the Abyssal Trench" } ],
+      "reward": { "money": 4000, "xp": 1200 }
+    },
+    {
+      "id": "graveyard_of_giants", "title": "Graveyard of Giants", "requires": ["deep_charts"],
+      "description": "North-east, beyond the ice, the swell rings a black lagoon. Sailors call it the Leviathan's Grave.",
+      "objectives": [ { "type": "visit", "target": "leviathans_grave", "text": "Reach the Leviathan's Grave" } ],
+      "reward": { "money": 5000, "xp": 1500 }
+    },
+    {
+      "id": "wyrmslayer", "title": "Wyrmslayer", "requires": ["deep_charts"],
+      "description": "Thalassor, the Trench Wyrm, has dragged three ships into the abyss. Land it — with harpoon, chum and a pressure line.",
+      "objectives": [ { "type": "leviathan", "target": "trench_wyrm", "text": "Defeat Thalassor, the Trench Wyrm" } ],
+      "reward": { "money": 10000, "xp": 2500 }
+    },
+    {
+      "id": "eye_of_the_storm", "title": "Eye of the Storm", "requires": ["deep_charts"],
+      "description": "The Stormcaller rises over the Sunken Frontier when storms rage. Brace your hull and take it.",
+      "objectives": [ { "type": "leviathan", "target": "stormcaller", "text": "Defeat Ixtaris, the Stormcaller" } ],
+      "reward": { "money": 12000, "xp": 2500 }
+    },
+    {
+      "id": "end_of_an_age", "title": "End of an Age", "requires": ["wyrmslayer", "eye_of_the_storm"],
+      "description": "Only the Pale Matriarch remains. Braid a line from your trophies and go to the Grave.",
+      "objectives": [ { "type": "leviathan", "target": "pale_matriarch", "text": "Defeat the Pale Matriarch" } ],
+      "reward": { "money": 25000, "xp": 6000 }
+    },
+
+    {
+      "id": "smugglers_cache", "title": "The Smuggler's Cache", "source": "bottle",
+      "description": "A message in a bottle, water-stained: \"Left the goods where the gulls won't land — three tiles due south of their rock.\"",
+      "objectives": [ { "type": "treasure", "pos": [23, 14], "text": "Search the seabed three tiles south of Gull Rock" } ],
+      "reward": { "money": 600, "xp": 200, "items": [ { "slot": "bait", "id": "live_minnow", "count": 20 } ] }
+    },
+    {
+      "id": "galleon_map", "title": "The Galleon's Chart", "source": "bottle", "requires": ["smugglers_cache"],
+      "description": "A torn chart fragment: \"Our longboat sank two leagues west of the bell, one north.\" (Each league is two tiles.)",
+      "objectives": [ { "type": "treasure", "pos": [47, 10], "text": "Search four tiles west and two north of the Drowned Bell" } ],
+      "reward": { "money": 2500, "xp": 600 }
+    },
+    {
+      "id": "frozen_letter", "title": "The Frozen Letter", "source": "bottle", "requires": ["galleon_map"],
+      "description": "A letter sealed in wax, from a lost expedition: \"Cached our instruments in the lee of the Sentinel — two tiles east of the great berg.\"",
+      "objectives": [ { "type": "treasure", "pos": [26, 5], "text": "Search two tiles east of The Sentinel" } ],
+      "reward": { "money": 3000, "xp": 800, "items": [ { "slot": "bait", "id": "glow_lure", "count": 15 } ] }
+    }
+  ]
+}

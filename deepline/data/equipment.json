@@ -1,0 +1,58 @@
+{
+  "rods": [
+    { "id": "willow_rod",     "name": "Willow Rod",          "price": 0,    "minLevel": 1, "power": 1.00, "control": 1.00, "description": "A bendy hand-me-down. It has caught more fish than you have." },
+    { "id": "fiberglass_rod", "name": "Fiberglass Rod",      "price": 350,  "minLevel": 2, "power": 1.20, "control": 1.15, "description": "Sturdy and forgiving. Tires fish faster." },
+    { "id": "carbon_rod",     "name": "Carbon Composite Rod","price": 1400, "minLevel": 4, "power": 1.45, "control": 1.35, "description": "Light, stiff and sensitive. Dampens head-shakes." },
+    { "id": "deepwater_rod",  "name": "Deepwater Rod",       "price": 5000, "minLevel": 7, "power": 1.80, "control": 1.50, "description": "A thick-butted rod built for fish that outweigh you." },
+    { "id": "wyrmscale_rod",  "name": "Wyrmscale Rod",       "price": 0,    "minLevel": 9, "craftOnly": true, "power": 2.20, "control": 1.85, "description": "Black glass scales laminated over carbon. It hums when a big fish is near." }
+  ],
+  "reels": [
+    { "id": "tin_reel",      "name": "Tin Spinner",      "price": 0,    "minLevel": 1, "speed": 0.8, "power": 0.6, "drag": 0.85, "dragQuality": 0.55, "description": "Rattles a bit. The drag sticks under heavy load." },
+    { "id": "brass_reel",    "name": "Brass Spinner",    "price": 400,  "minLevel": 2, "speed": 1.0, "power": 0.8, "drag": 0.85, "dragQuality": 0.70, "description": "Smooth gears and a dependable drag." },
+    { "id": "baitcaster",    "name": "Baitcaster",       "price": 1600, "minLevel": 4, "speed": 1.2, "power": 1.1, "drag": 0.87, "dragQuality": 0.80, "description": "Fast retrieve and a strong winch." },
+    { "id": "big_game_reel", "name": "Big Game Reel",    "price": 5500, "minLevel": 7, "speed": 1.1, "power": 1.6, "drag": 0.88, "dragQuality": 0.90, "description": "A drum of polished steel with a silky carbon drag." },
+    { "id": "storm_reel",    "name": "Storm Reel",       "price": 0,    "minLevel": 9, "craftOnly": true, "speed": 1.4, "power": 2.1, "drag": 0.9, "dragQuality": 0.95, "description": "Built around a Stormcaller's heart. Its drag never stutters." }
+  ],
+  "lines": [
+    { "id": "mono_6",   "name": "Mono Line 6kg",   "price": 0,    "minLevel": 1, "strength": 6,  "length": 60,  "description": "Thin, cheap monofilament." },
+    { "id": "mono_10",  "name": "Mono Line 10kg",  "price": 120,  "minLevel": 1, "strength": 10, "length": 90,  "description": "A thicker mono for bigger bay fish." },
+    { "id": "braid_18", "name": "Braid 18kg",      "price": 600,  "minLevel": 3, "strength": 18, "length": 150, "description": "Woven braid. Strong, and enough of it to reach the shelf." },
+    { "id": "braid_30", "name": "Braid 30kg",      "price": 2200, "minLevel": 5, "strength": 30, "length": 220, "description": "Heavy braid for sharks and halibut." },
+    { "id": "titan_45", "name": "Titan Wire 45kg", "price": 6000, "minLevel": 7, "strength": 45, "length": 300, "description": "Wire-cored line. Nothing in the bay should break it." },
+    { "id": "pressure_line", "name": "Pressure Line 60kg", "price": 0, "minLevel": 8, "craftOnly": true, "strength": 60, "length": 650, "description": "Deep-scale fibre that shrugs off the crushing abyss." },
+    { "id": "leviathan_line", "name": "Leviathan Line 85kg", "price": 0, "minLevel": 10, "craftOnly": true, "strength": 85, "length": 900, "description": "Wyrm scale and storm heart, braided. The only line rated for the Matriarch." }
+  ],
+  "hooks": [
+    { "id": "j_hook",       "name": "J-Hook",       "price": 0,   "minLevel": 1, "hookset": 1.00, "retention": 1.00, "description": "A plain steel hook." },
+    { "id": "circle_hook",  "name": "Circle Hook",  "price": 150, "minLevel": 2, "hookset": 1.25, "retention": 1.35, "description": "Sets itself in the corner of the jaw. Easier to hook, harder to shake." },
+    { "id": "barbed_treble","name": "Barbed Treble","price": 700, "minLevel": 4, "hookset": 1.40, "retention": 1.80, "description": "Three barbed points. Once it's in, it stays in." }
+  ],
+  "baits": [
+    { "id": "bread_dough", "name": "Bread Dough",  "price": 3,   "packSize": 10, "minLevel": 1, "attracts": ["plankton", "small"],           "rarityBonus": 0.0,  "description": "Soft dough balls. Schooling fish can't resist." },
+    { "id": "earthworm",   "name": "Earthworms",   "price": 5,   "packSize": 10, "minLevel": 1, "attracts": ["worm", "bottom"],             "rarityBonus": 0.0,  "description": "Wriggly and universal." },
+    { "id": "shrimp",      "name": "Shrimp",       "price": 18,  "packSize": 10, "minLevel": 1, "attracts": ["crustacean", "small", "bottom"], "rarityBonus": 0.05, "description": "Fresh bay shrimp." },
+    { "id": "live_minnow", "name": "Live Minnow",  "price": 40,  "packSize": 10, "minLevel": 2, "attracts": ["predator", "small"],          "rarityBonus": 0.15, "description": "A lively minnow that predators can sense from afar." },
+    { "id": "squid_strip", "name": "Squid Strips", "price": 75,  "packSize": 10, "minLevel": 3, "attracts": ["predator", "bottom", "crustacean"], "rarityBonus": 0.30, "description": "Pungent, tough, and loved by big fish." },
+    { "id": "glow_lure",   "name": "Glow Lure",    "price": 220, "packSize": 5,  "minLevel": 5, "attracts": ["predator", "small", "plankton"], "rarityBonus": 0.60, "description": "A phosphorescent lure that draws rare fish out of hiding." }
+  ],
+  "fittings": [
+    { "id": "long_range_tanks", "name": "Long-range Tanks", "stat": "fuel",   "description": "Extra fuel bladders. Multiplies tank capacity.",
+      "levels": [ { "price": 800,  "minLevel": 2, "value": 0.25 }, { "price": 2500, "minLevel": 4, "value": 0.5 }, { "price": 6000, "minLevel": 6, "value": 1.0 } ] },
+    { "id": "hold_extension",   "name": "Hold Extension",   "stat": "hold",   "description": "Insulated fish wells. Adds hold capacity.",
+      "levels": [ { "price": 600,  "minLevel": 2, "value": 5 },    { "price": 2000, "minLevel": 4, "value": 12 },  { "price": 5000, "minLevel": 6, "value": 25 } ] },
+    { "id": "hull_plating",     "name": "Hull Plating",     "stat": "hull",   "description": "Bolted steel doublers. Multiplies hull strength.",
+      "levels": [ { "price": 900,  "minLevel": 3, "value": 0.2 },  { "price": 2800, "minLevel": 5, "value": 0.45 }, { "price": 7000, "minLevel": 7, "value": 0.8 } ] },
+    { "id": "engine_tune",      "name": "Engine Tune",      "stat": "speed",  "description": "A rebuilt engine. Adds knots of speed.",
+      "levels": [ { "price": 1000, "minLevel": 3, "value": 1 },    { "price": 3000, "minLevel": 5, "value": 2 },    { "price": 7500, "minLevel": 7, "value": 3 } ] },
+    { "id": "radar_mast",       "name": "Radar Mast",       "stat": "sight",  "description": "See further across the water. Adds tiles of sight.",
+      "levels": [ { "price": 1500, "minLevel": 3, "value": 1 },    { "price": 5000, "minLevel": 6, "value": 2 } ] },
+    { "id": "fish_finder",      "name": "Fish Finder",      "stat": "sonar",  "description": "A better transducer. Widens the sonar activity band when casting.",
+      "levels": [ { "price": 1200, "minLevel": 2, "value": 0.35 }, { "price": 4000, "minLevel": 5, "value": 0.7 } ] }
+  ],
+  "boats": [
+    { "id": "starter_skiff",   "name": "Starter Skiff",    "price": 0,     "minLevel": 1, "tier": 1, "speed": 8,  "fuelCapacity": 60,  "fuelBurn": 0.5, "hold": 12, "hull": 100, "armor": 1.0, "sight": 0, "description": "An outboard skiff. Hugs the coast; open ocean would swamp it." },
+    { "id": "coastal_trawler", "name": "Coastal Trawler",  "price": 2500,  "minLevel": 3, "tier": 2, "speed": 10, "fuelCapacity": 160, "fuelBurn": 0.8, "hold": 30, "hull": 180, "armor": 0.7, "sight": 1, "description": "A sturdy diesel trawler with a real wheelhouse. Handles the open ocean." },
+    { "id": "ice_cutter",      "name": "Ice-class Cutter", "price": 9000,  "minLevel": 5, "tier": 3, "speed": 11, "fuelCapacity": 240, "fuelBurn": 1.0, "hold": 40, "hull": 280, "armor": 0.5, "sight": 2, "description": "A reinforced steel bow that shoulders through pack ice. Radar mast included." },
+    { "id": "expedition_ship", "name": "Abyssal Expedition Ship", "price": 30000, "minLevel": 9, "tier": 4, "speed": 12, "fuelCapacity": 420, "fuelBurn": 1.2, "hold": 50, "hull": 450, "armor": 0.4, "sight": 3, "description": "A deep-ocean research vessel with stabilisers and a harpoon deck. Rides out the abyssal swell." }
+  ]
+}

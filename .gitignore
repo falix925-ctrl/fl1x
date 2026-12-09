@@ -1,0 +1,9 @@
+# Build output
+*.exe
+deepline/fish
+rubi-mod/.gradle/
+rubi-mod/build/
+rubi-mod/bin/
+rubi-mod/run/
+.vscode/
+.idea/

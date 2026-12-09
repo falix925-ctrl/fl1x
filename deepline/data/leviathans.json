@@ -1,0 +1,43 @@
+{
+  "leviathans": [
+    {
+      "id": "trench_wyrm", "name": "Thalassor", "title": "the Trench Wyrm", "region": "abyssal_trench",
+      "times": ["night"],
+      "requires": { "lineStrength": 60 },
+      "description": "A sea serpent two hundred metres long, armoured in scales of black volcanic glass. It hunts by the faint light of the trench's creatures.",
+      "lore": "Rises from the Abyssal Trench only at night, drawn by abyssal chum. It dives hard and deep — be ready to give it line.",
+      "track":    { "duration": 50, "depthMin": 200, "depthMax": 800, "speed": 0.35, "erratic": 35, "tolerance": 52 },
+      "struggle": { "stamina": 320, "force": 54, "telegraph": 1.5, "ramDamage": 72,
+                    "attacks": { "rest": 2, "swim": 3, "run": 2, "dive": 6, "thrash": 2, "ram": 3 } },
+      "harpoon":  { "hits": 2, "weakWidth": 0.10, "speed": 0.8, "surface": 10 },
+      "cycles": 2,
+      "rewards": { "money": 12000, "xp": 3000, "materials": { "wyrm_scale": 3 } }
+    },
+    {
+      "id": "stormcaller", "name": "Ixtaris", "title": "the Stormcaller", "region": "sunken_frontier",
+      "weather": ["storm"],
+      "requires": { "lineStrength": 60 },
+      "description": "A colossal ray whose wings span a city block. Sailors say the storms follow it, not the other way round.",
+      "lore": "Surfaces over the Sunken Frontier only in the teeth of a storm. It rams boats relentlessly — brace for every charge.",
+      "track":    { "duration": 45, "depthMin": 40, "depthMax": 400, "speed": 0.55, "erratic": 40, "tolerance": 50 },
+      "struggle": { "stamina": 300, "force": 48, "telegraph": 1.3, "ramDamage": 75,
+                    "attacks": { "rest": 2, "swim": 3, "run": 3, "dive": 2, "thrash": 3, "ram": 3 } },
+      "harpoon":  { "hits": 2, "weakWidth": 0.10, "speed": 1.0, "surface": 9 },
+      "cycles": 2,
+      "rewards": { "money": 15000, "xp": 3500, "materials": { "storm_heart": 3 } }
+    },
+    {
+      "id": "pale_matriarch", "name": "The Pale Matriarch", "title": "Last of the Leviathans", "region": "leviathans_grave",
+      "times": ["night"], "weather": ["clear", "fog"],
+      "requires": { "lineStrength": 85, "defeated": ["trench_wyrm", "stormcaller"] },
+      "description": "Vast, ancient and bone-white, she is the last of her kind — the reason the Grave exists.",
+      "lore": "Waits in Matriarch's Hollow. She will only rise on a still night, and only for a captain who has already bested the Wyrm and the Stormcaller.",
+      "track":    { "duration": 55, "depthMin": 300, "depthMax": 650, "speed": 0.45, "erratic": 45, "tolerance": 38 },
+      "struggle": { "stamina": 400, "force": 74, "telegraph": 1.2, "ramDamage": 70,
+                    "attacks": { "rest": 2, "swim": 3, "run": 3, "dive": 3, "thrash": 3, "ram": 2 } },
+      "harpoon":  { "hits": 2, "weakWidth": 0.11, "speed": 1.0, "surface": 9 },
+      "cycles": 3,
+      "rewards": { "money": 50000, "xp": 8000, "materials": { "matriarch_tear": 1 } }
+    }
+  ]
+}

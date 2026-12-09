@@ -1,0 +1,625 @@
+{
+  "rarities": [
+    { "id": "common",    "name": "Common",    "weight": 100, "xp": 10 },
+    { "id": "uncommon",  "name": "Uncommon",  "weight": 35,  "xp": 25 },
+    { "id": "rare",      "name": "Rare",      "weight": 9,   "xp": 60 },
+    { "id": "epic",      "name": "Epic",      "weight": 3.0, "xp": 150 },
+    { "id": "legendary", "name": "Legendary", "weight": 1.0, "xp": 400 }
+  ],
+  "mutations": [
+    { "id": "albino",   "name": "Albino",   "chance": 0.02,  "valueMult": 2.5, "weightMult": 1.0 },
+    { "id": "giant",    "name": "Giant",    "chance": 0.03,  "valueMult": 1.6, "weightMult": 1.8 },
+    { "id": "scarred",  "name": "Scarred",  "chance": 0.05,  "valueMult": 0.8, "weightMult": 1.1 },
+    { "id": "luminous", "name": "Luminous", "chance": 0.04,  "valueMult": 3.0, "weightMult": 1.0, "times": ["night"] },
+    { "id": "golden",   "name": "Golden",   "chance": 0.004, "valueMult": 8.0, "weightMult": 1.0 }
+  ],
+  "species": [
+    {
+      "id": "sand_goby", "name": "Sand Goby", "scientific": "Gobius arenarius", "rarity": "common",
+      "weight": [0.03, 0.15], "length": [6, 14], "depth": [0.5, 5],
+      "habitats": ["pier", "kelp"], "diet": ["worm", "bottom"],
+      "baseValue": 4, "strength": 1.0, "stamina": 3, "hookWindow": 1.2,
+      "temperament": { "rest": 3, "swim": 5, "run": 1, "dive": 2, "thrash": 1 },
+      "description": "A bug-eyed little bottom dweller that nips at anything that lands near it.",
+      "hint": "Shallow, sandy water near the pier."
+    },
+    {
+      "id": "bay_perch", "name": "Bay Perch", "scientific": "Perca sinuosa", "rarity": "common",
+      "weight": [0.15, 0.9], "length": [12, 30], "depth": [1, 8],
+      "habitats": ["pier", "kelp"], "diet": ["worm", "small"],
+      "baseValue": 8, "strength": 2.0, "stamina": 6, "hookWindow": 1.1,
+      "temperament": { "rest": 2, "swim": 5, "run": 2, "dive": 1, "thrash": 2 },
+      "description": "The bread and butter of Pelican Bay. Every angler's first fish.",
+      "hint": "Everywhere in the shallows. Loves worms."
+    },
+    {
+      "id": "silver_herring", "name": "Silver Herring", "scientific": "Clupea argentea", "rarity": "common",
+      "weight": [0.1, 0.5], "length": [15, 32], "depth": [2, 20],
+      "habitats": ["pier", "kelp", "channel"], "diet": ["plankton", "small"],
+      "baseValue": 6, "strength": 1.5, "stamina": 5, "hookWindow": 0.8,
+      "temperament": { "rest": 1, "swim": 4, "run": 4, "dive": 1, "thrash": 1 },
+      "description": "Travels in flashing schools. Quick to bite, quicker to let go.",
+      "hint": "Mid-water schools. Doughy baits work well."
+    },
+    {
+      "id": "mud_flounder", "name": "Mud Flounder", "scientific": "Platichthys limosus", "rarity": "common",
+      "weight": [0.3, 2.0], "length": [20, 45], "depth": [3, 20],
+      "habitats": ["pier", "channel"], "diet": ["bottom", "worm", "crustacean"],
+      "baseValue": 12, "strength": 2.5, "stamina": 8, "hookWindow": 1.3,
+      "temperament": { "rest": 4, "swim": 2, "run": 1, "dive": 4, "thrash": 1 },
+      "description": "Both eyes on one side, and both of them watching your bait.",
+      "hint": "Lies flat on muddy bottoms."
+    },
+    {
+      "id": "green_wrasse", "name": "Green Wrasse", "scientific": "Labrus viridis", "rarity": "common",
+      "weight": [0.2, 1.2], "length": [15, 35], "depth": [1, 10],
+      "habitats": ["kelp"], "diet": ["crustacean", "small"],
+      "baseValue": 10, "strength": 2.2, "stamina": 7, "hookWindow": 1.0,
+      "temperament": { "rest": 2, "swim": 4, "run": 1, "dive": 3, "thrash": 2 },
+      "description": "A colourful kelp forager with surprisingly strong jaws.",
+      "hint": "Weaves through the kelp beds."
+    },
+    {
+      "id": "striped_bass", "name": "Striped Bass", "scientific": "Morone lineata", "rarity": "uncommon",
+      "weight": [1.5, 9.0], "length": [35, 90], "depth": [3, 25],
+      "habitats": ["pier", "channel"], "diet": ["predator", "small"],
+      "times": ["dawn", "dusk"],
+      "baseValue": 30, "strength": 3.2, "stamina": 22, "hookWindow": 0.9,
+      "temperament": { "rest": 1, "swim": 3, "run": 5, "dive": 2, "thrash": 2 },
+      "description": "A hard-running predator that hunts the bay at the edges of the day.",
+      "hint": "Feeds at dawn and dusk. Wants live bait."
+    },
+    {
+      "id": "kelp_rockfish", "name": "Kelp Rockfish", "scientific": "Sebastes laminarius", "rarity": "uncommon",
+      "weight": [0.5, 3.0], "length": [25, 50], "depth": [4, 15],
+      "habitats": ["kelp"], "diet": ["crustacean", "small"],
+      "baseValue": 22, "strength": 2.8, "stamina": 14, "hookWindow": 1.0,
+      "temperament": { "rest": 2, "swim": 2, "run": 1, "dive": 5, "thrash": 2 },
+      "description": "Dives straight for the kelp roots the moment it feels the hook.",
+      "hint": "Deeper parts of the kelp forest."
+    },
+    {
+      "id": "black_bream", "name": "Black Sea Bream", "scientific": "Spondyliosoma nigrum", "rarity": "uncommon",
+      "weight": [0.5, 2.5], "length": [20, 45], "depth": [2, 12],
+      "habitats": ["pier", "kelp"], "diet": ["crustacean", "worm"],
+      "baseValue": 26, "strength": 3.0, "stamina": 14, "hookWindow": 0.8,
+      "temperament": { "rest": 1, "swim": 3, "run": 2, "dive": 1, "thrash": 5 },
+      "description": "Shakes its head violently when hooked. Many lines have parted to it.",
+      "hint": "Around pier pilings. Fond of shrimp."
+    },
+    {
+      "id": "blue_mackerel", "name": "Blue Mackerel", "scientific": "Scomber caeruleus", "rarity": "uncommon",
+      "weight": [0.4, 1.5], "length": [25, 45], "depth": [5, 40],
+      "habitats": ["channel", "shelf"], "diet": ["small", "plankton"],
+      "weather": ["clear"],
+      "baseValue": 18, "strength": 3.0, "stamina": 10, "hookWindow": 0.7,
+      "temperament": { "rest": 0, "swim": 3, "run": 6, "dive": 1, "thrash": 2 },
+      "description": "Pure muscle. Shoals boil the surface on bright, calm days.",
+      "hint": "Open water on clear days."
+    },
+    {
+      "id": "bay_stingray", "name": "Bay Stingray", "scientific": "Dasyatis sinus", "rarity": "uncommon",
+      "weight": [3.0, 15.0], "length": [50, 120], "depth": [6, 30],
+      "habitats": ["channel", "shelf"], "diet": ["bottom", "crustacean"],
+      "baseValue": 35, "strength": 2.6, "stamina": 28, "hookWindow": 1.4,
+      "temperament": { "rest": 4, "swim": 2, "run": 1, "dive": 4, "thrash": 1 },
+      "description": "Clamps itself to the seabed like a suction cup. Patience wins.",
+      "hint": "Sandy channel floors."
+    },
+    {
+      "id": "copper_snapper", "name": "Copper Snapper", "scientific": "Lutjanus cupreus", "rarity": "rare",
+      "weight": [2.0, 8.0], "length": [35, 80], "depth": [15, 50],
+      "habitats": ["channel", "shelf"], "diet": ["crustacean", "predator"],
+      "weather": ["overcast", "rain"],
+      "baseValue": 70, "strength": 3.5, "stamina": 26, "hookWindow": 0.8,
+      "temperament": { "rest": 1, "swim": 3, "run": 3, "dive": 3, "thrash": 2 },
+      "description": "Gleams like a new coin. Comes up from the deep when clouds dim the water.",
+      "hint": "Deep water under grey skies."
+    },
+    {
+      "id": "lantern_eel", "name": "Lantern Eel", "scientific": "Ophichthus lucerna", "rarity": "rare",
+      "weight": [1.0, 5.0], "length": [60, 150], "depth": [10, 45],
+      "habitats": ["channel", "shelf"], "diet": ["small", "predator"],
+      "times": ["night"],
+      "baseValue": 85, "strength": 3.2, "stamina": 28, "hookWindow": 0.7,
+      "temperament": { "rest": 1, "swim": 2, "run": 2, "dive": 2, "thrash": 5 },
+      "description": "Faint blue spots along its flank pulse when it is agitated.",
+      "hint": "Only rises after dark."
+    },
+    {
+      "id": "ghost_pipefish", "name": "Ghost Pipefish", "scientific": "Solenostomus phantasma", "rarity": "rare",
+      "weight": [0.02, 0.08], "length": [8, 16], "depth": [2, 10],
+      "habitats": ["kelp"], "diet": ["plankton"],
+      "weather": ["fog"],
+      "baseValue": 120, "strength": 1.0, "stamina": 4, "hookWindow": 0.45,
+      "temperament": { "rest": 4, "swim": 4, "run": 1, "dive": 1, "thrash": 1 },
+      "description": "Nearly transparent. Collectors pay handsomely for an intact specimen.",
+      "hint": "Drifts in the kelp when fog rolls in. Bites delicately."
+    },
+    {
+      "id": "pelican_halibut", "name": "Pelican Halibut", "scientific": "Hippoglossus pelecanus", "rarity": "rare",
+      "weight": [5.0, 40.0], "length": [60, 180], "depth": [20, 60],
+      "habitats": ["shelf"], "diet": ["bottom", "predator"],
+      "baseValue": 90, "strength": 3.4, "stamina": 45, "hookWindow": 1.2,
+      "temperament": { "rest": 3, "swim": 2, "run": 1, "dive": 5, "thrash": 1 },
+      "description": "A barn-door of a flatfish. Lifting one off the bottom is a workout.",
+      "hint": "The deep, flat shelf beyond the harbour."
+    },
+    {
+      "id": "bay_thresher", "name": "Bay Thresher", "scientific": "Alopias sinuensis", "rarity": "epic",
+      "weight": [25.0, 120.0], "length": [180, 400], "depth": [20, 60],
+      "habitats": ["shelf"], "diet": ["predator"],
+      "weather": ["rain", "storm"],
+      "baseValue": 260, "strength": 4.0, "stamina": 75, "hookWindow": 0.8,
+      "temperament": { "rest": 1, "swim": 2, "run": 6, "dive": 2, "thrash": 3 },
+      "description": "A shark with a scythe for a tail. Hunts the shelf when storms stir the water.",
+      "hint": "The outer shelf in foul weather. Bring a heavy line."
+    },
+    {
+      "id": "armored_sturgeon", "name": "Armored Sturgeon", "scientific": "Acipenser loricatus", "rarity": "epic",
+      "weight": [15.0, 80.0], "length": [120, 280], "depth": [15, 25],
+      "habitats": ["channel"], "diet": ["bottom", "worm"],
+      "times": ["night", "dawn"],
+      "baseValue": 300, "strength": 3.6, "stamina": 90, "hookWindow": 1.3,
+      "temperament": { "rest": 3, "swim": 2, "run": 1, "dive": 5, "thrash": 1 },
+      "description": "A living fossil plated in bony scutes. Older than the harbour itself.",
+      "hint": "The bottom of the channel, between night and dawn."
+    },
+    {
+      "id": "old_whiskers", "name": "Old Whiskers", "scientific": "Silurus pelecanus rex", "rarity": "legendary",
+      "weight": [30.0, 70.0], "length": [180, 260], "depth": [4, 8],
+      "habitats": ["pier"], "diet": ["worm", "bottom"],
+      "times": ["night"], "weather": ["storm"],
+      "baseValue": 900, "strength": 4.2, "stamina": 120, "hookWindow": 0.6,
+      "temperament": { "rest": 2, "swim": 2, "run": 2, "dive": 4, "thrash": 3 },
+      "description": "Dockhands swear a catfish the size of a rowboat lives under the old pier.",
+      "hint": "Under the old pier, on a stormy night. Or so they say."
+    },
+    {
+      "id": "crowned_marlin", "name": "Crowned Marlin", "scientific": "Makaira coronata", "rarity": "legendary",
+      "weight": [80.0, 250.0], "length": [250, 450], "depth": [30, 60],
+      "habitats": ["shelf"], "diet": ["predator"],
+      "times": ["dawn"], "weather": ["clear"],
+      "baseValue": 1500, "strength": 4.8, "stamina": 150, "hookWindow": 0.5,
+      "temperament": { "rest": 0, "swim": 2, "run": 6, "dive": 2, "thrash": 3 },
+      "description": "A sail like a royal crest. Seen leaping at sunrise far out on the shelf.",
+      "hint": "Far out on the shelf at a clear dawn."
+    },
+
+    {
+      "id": "sergeant_damsel", "name": "Sergeant Damsel", "scientific": "Abudefduf tropicus", "rarity": "common",
+      "weight": [0.05, 0.25], "length": [8, 18], "depth": [0.5, 10],
+      "habitats": ["lagoon", "reef"], "diet": ["plankton", "small"],
+      "baseValue": 7, "strength": 1.2, "stamina": 4, "hookWindow": 1.0,
+      "temperament": { "rest": 2, "swim": 5, "run": 2, "dive": 1, "thrash": 2 },
+      "description": "Striped like a soldier's sleeve and just as quarrelsome.",
+      "hint": "Swarms over every coral head in the south."
+    },
+    {
+      "id": "rainbow_parrotfish", "name": "Rainbow Parrotfish", "scientific": "Scarus iridis", "rarity": "common",
+      "weight": [0.8, 5.0], "length": [30, 75], "depth": [2, 18],
+      "habitats": ["reef"], "diet": ["crustacean", "small"],
+      "baseValue": 16, "strength": 2.6, "stamina": 10, "hookWindow": 1.1,
+      "temperament": { "rest": 2, "swim": 4, "run": 2, "dive": 3, "thrash": 1 },
+      "description": "Crunches coral with a beak of fused teeth. Every colour at once.",
+      "hint": "Grazes the coral gardens by day."
+    },
+    {
+      "id": "lagoon_needlefish", "name": "Lagoon Needlefish", "scientific": "Tylosurus lacunae", "rarity": "common",
+      "weight": [0.2, 1.2], "length": [40, 90], "depth": [0.5, 4],
+      "habitats": ["lagoon"], "diet": ["small", "plankton"],
+      "baseValue": 11, "strength": 2.0, "stamina": 6, "hookWindow": 0.7,
+      "temperament": { "rest": 1, "swim": 3, "run": 4, "dive": 0, "thrash": 3 },
+      "description": "A living javelin that skips across the surface when hooked.",
+      "hint": "Skims the lagoon shallows."
+    },
+    {
+      "id": "bonefish", "name": "Silver Bonefish", "scientific": "Albula argentata", "rarity": "uncommon",
+      "weight": [1.0, 6.0], "length": [35, 75], "depth": [0.5, 5],
+      "habitats": ["lagoon"], "diet": ["crustacean", "worm"],
+      "weather": ["clear"],
+      "baseValue": 38, "strength": 3.4, "stamina": 18, "hookWindow": 0.8,
+      "temperament": { "rest": 0, "swim": 2, "run": 7, "dive": 0, "thrash": 1 },
+      "description": "The grey ghost of the flats. Its first run is the stuff of legend.",
+      "hint": "Tails on the lagoon flats on bright days."
+    },
+    {
+      "id": "coral_grouper", "name": "Coral Grouper", "scientific": "Plectropomus corallinus", "rarity": "uncommon",
+      "weight": [2.0, 20.0], "length": [40, 110], "depth": [5, 30],
+      "habitats": ["reef", "dropoff"], "diet": ["predator", "crustacean"],
+      "baseValue": 45, "strength": 3.3, "stamina": 22, "hookWindow": 1.0,
+      "temperament": { "rest": 2, "swim": 2, "run": 1, "dive": 6, "thrash": 1 },
+      "description": "Lunges from a coral cave and bolts straight back into it.",
+      "hint": "Ambushes from the deeper coral."
+    },
+    {
+      "id": "spotted_moray", "name": "Spotted Moray", "scientific": "Gymnothorax maculosus", "rarity": "rare",
+      "weight": [2.0, 12.0], "length": [80, 180], "depth": [3, 20],
+      "habitats": ["reef"], "diet": ["predator", "crustacean"],
+      "times": ["night", "dusk"],
+      "baseValue": 95, "strength": 3.4, "stamina": 30, "hookWindow": 0.8,
+      "temperament": { "rest": 1, "swim": 1, "run": 1, "dive": 3, "thrash": 6 },
+      "description": "All teeth and muscle. Wraps itself around the coral to resist.",
+      "hint": "Hunts the reef after sunset."
+    },
+    {
+      "id": "golden_mahi", "name": "Golden Mahi", "scientific": "Coryphaena aurata", "rarity": "rare",
+      "weight": [4.0, 25.0], "length": [70, 160], "depth": [20, 70],
+      "habitats": ["dropoff"], "diet": ["predator", "small"],
+      "times": ["day", "dawn"],
+      "baseValue": 110, "strength": 3.6, "stamina": 32, "hookWindow": 0.8,
+      "temperament": { "rest": 0, "swim": 2, "run": 5, "dive": 1, "thrash": 4 },
+      "description": "Flashes gold, green and blue as it leaps — then fades grey once landed.",
+      "hint": "Patrols the drop-off in daylight."
+    },
+    {
+      "id": "azure_sailfish", "name": "Azure Sailfish", "scientific": "Istiophorus caeruleus", "rarity": "epic",
+      "weight": [25.0, 90.0], "length": [200, 340], "depth": [25, 90],
+      "habitats": ["dropoff"], "diet": ["predator"],
+      "times": ["dawn", "day"], "weather": ["clear", "overcast"],
+      "baseValue": 320, "strength": 4.2, "stamina": 70, "hookWindow": 0.6,
+      "temperament": { "rest": 0, "swim": 2, "run": 6, "dive": 1, "thrash": 4 },
+      "description": "The fastest fish in the sea, raising a cobalt sail as it hunts.",
+      "hint": "Hunts bait balls beyond the reef on fair days."
+    },
+    {
+      "id": "humphead_emperor", "name": "Humphead Emperor", "scientific": "Cheilinus imperator", "rarity": "legendary",
+      "weight": [80.0, 190.0], "length": [180, 260], "depth": [12, 30],
+      "habitats": ["reef"], "diet": ["crustacean", "predator"],
+      "times": ["dawn"], "weather": ["rain"],
+      "baseValue": 1400, "strength": 4.4, "stamina": 130, "hookWindow": 0.7,
+      "temperament": { "rest": 2, "swim": 2, "run": 1, "dive": 6, "thrash": 2 },
+      "description": "A great domed wrasse that has ruled the gardens for half a century.",
+      "hint": "The deepest coral heads, on a rainy dawn."
+    },
+
+    {
+      "id": "polar_cod", "name": "Polar Cod", "scientific": "Boreogadus glacialis", "rarity": "common",
+      "weight": [0.1, 1.0], "length": [15, 40], "depth": [5, 120],
+      "habitats": ["ice_hole", "fjord"], "diet": ["plankton", "small"],
+      "baseValue": 14, "strength": 1.8, "stamina": 6, "hookWindow": 1.1,
+      "temperament": { "rest": 3, "swim": 5, "run": 1, "dive": 2, "thrash": 1 },
+      "description": "The engine of the polar food web. Antifreeze runs in its veins.",
+      "hint": "Everywhere under the ice."
+    },
+    {
+      "id": "arctic_char", "name": "Arctic Char", "scientific": "Salvelinus borealis", "rarity": "common",
+      "weight": [0.5, 4.0], "length": [30, 70], "depth": [4, 40],
+      "habitats": ["ice_hole", "fjord"], "diet": ["worm", "small"],
+      "baseValue": 38, "strength": 2.6, "stamina": 12, "hookWindow": 1.0,
+      "temperament": { "rest": 2, "swim": 4, "run": 3, "dive": 2, "thrash": 1 },
+      "description": "Blushing red belly, white-edged fins. A prize in warmer markets.",
+      "hint": "Ice holes and fjord shallows."
+    },
+    {
+      "id": "ice_sculpin", "name": "Ice Sculpin", "scientific": "Myoxocephalus frigidus", "rarity": "uncommon",
+      "weight": [0.2, 1.5], "length": [15, 40], "depth": [8, 30],
+      "habitats": ["ice_hole"], "diet": ["bottom", "crustacean"],
+      "baseValue": 50, "strength": 2.2, "stamina": 10, "hookWindow": 1.3,
+      "temperament": { "rest": 4, "swim": 1, "run": 1, "dive": 5, "thrash": 1 },
+      "description": "Spiny, grumpy and almost invisible against the gravel.",
+      "hint": "Sits on the bottom below the ice holes."
+    },
+    {
+      "id": "glacier_salmon", "name": "Glacier Salmon", "scientific": "Oncorhynchus glacialis", "rarity": "uncommon",
+      "weight": [2.0, 15.0], "length": [50, 110], "depth": [10, 50],
+      "habitats": ["fjord", "floe"], "diet": ["predator", "small"],
+      "times": ["dawn", "dusk"],
+      "baseValue": 85, "strength": 3.4, "stamina": 26, "hookWindow": 0.9,
+      "temperament": { "rest": 1, "swim": 2, "run": 5, "dive": 1, "thrash": 3 },
+      "description": "Silver-blue and furious, it runs for the glacier face when hooked.",
+      "hint": "Fjord runs at the edges of the day."
+    },
+    {
+      "id": "crystal_icefish", "name": "Crystal Icefish", "scientific": "Chionodraco vitreus", "rarity": "rare",
+      "weight": [0.2, 1.0], "length": [20, 45], "depth": [10, 30],
+      "habitats": ["ice_hole"], "diet": ["plankton"],
+      "weather": ["overcast", "fog"],
+      "baseValue": 240, "strength": 1.6, "stamina": 6, "hookWindow": 0.5,
+      "temperament": { "rest": 3, "swim": 4, "run": 2, "dive": 1, "thrash": 1 },
+      "description": "Clear blood, glassy flesh. It has no red blood cells at all.",
+      "hint": "Rises under the ice holes when the sky is grey. Bites lightly."
+    },
+    {
+      "id": "frost_halibut", "name": "Frost Halibut", "scientific": "Reinhardtius pruinosus", "rarity": "rare",
+      "weight": [15.0, 90.0], "length": [100, 220], "depth": [40, 120],
+      "habitats": ["floe"], "diet": ["bottom", "predator"],
+      "baseValue": 220, "strength": 3.6, "stamina": 60, "hookWindow": 1.2,
+      "temperament": { "rest": 3, "swim": 2, "run": 1, "dive": 5, "thrash": 1 },
+      "description": "A frost-white flatfish that hugs the abyssal mud below the floes.",
+      "hint": "Deep below the floe edge."
+    },
+    {
+      "id": "sleeper_shark", "name": "Sleeper Shark", "scientific": "Somniosus hiemalis", "rarity": "epic",
+      "weight": [80.0, 300.0], "length": [250, 500], "depth": [50, 120],
+      "habitats": ["floe"], "diet": ["predator", "bottom"],
+      "times": ["night"],
+      "baseValue": 650, "strength": 3.9, "stamina": 140, "hookWindow": 1.4,
+      "temperament": { "rest": 5, "swim": 3, "run": 1, "dive": 4, "thrash": 1 },
+      "description": "Slow, ancient and nearly blind. Some are older than the outpost's oldest map.",
+      "hint": "Cruises the floe edge in the long night."
+    },
+    {
+      "id": "aurora_pike", "name": "Aurora Pike", "scientific": "Esox borealis lucens", "rarity": "legendary",
+      "weight": [25.0, 55.0], "length": [150, 220], "depth": [10, 40],
+      "habitats": ["fjord"], "diet": ["predator"],
+      "times": ["night"], "weather": ["clear"],
+      "baseValue": 2200, "strength": 4.6, "stamina": 110, "hookWindow": 0.5,
+      "temperament": { "rest": 1, "swim": 1, "run": 4, "dive": 2, "thrash": 5 },
+      "description": "Green and violet light ripples down its flanks like the sky above.",
+      "hint": "The fjord on a clear night, when the aurora burns."
+    },
+
+    {
+      "id": "rust_snapper", "name": "Rust Snapper", "scientific": "Lutjanus ferrugineus", "rarity": "common",
+      "weight": [0.5, 4.0], "length": [25, 60], "depth": [8, 45],
+      "habitats": ["wreck", "galleon"], "diet": ["crustacean", "small"],
+      "baseValue": 20, "strength": 2.8, "stamina": 10, "hookWindow": 1.0,
+      "temperament": { "rest": 1, "swim": 4, "run": 2, "dive": 3, "thrash": 2 },
+      "description": "Coloured like the iron wrecks it lives in.",
+      "hint": "Schools around every wreck."
+    },
+    {
+      "id": "wreck_barracuda", "name": "Wreck Barracuda", "scientific": "Sphyraena naufragii", "rarity": "uncommon",
+      "weight": [3.0, 15.0], "length": [70, 170], "depth": [5, 30],
+      "habitats": ["wreck"], "diet": ["predator", "small"],
+      "baseValue": 52, "strength": 3.5, "stamina": 22, "hookWindow": 0.7,
+      "temperament": { "rest": 1, "swim": 2, "run": 5, "dive": 1, "thrash": 4 },
+      "description": "Hangs motionless over the masts, then strikes like lightning.",
+      "hint": "Hovers above the shallow wrecks."
+    },
+    {
+      "id": "greater_amberjack", "name": "Greater Amberjack", "scientific": "Seriola magna", "rarity": "uncommon",
+      "weight": [8.0, 40.0], "length": [90, 180], "depth": [20, 60],
+      "habitats": ["galleon", "abyss_edge"], "diet": ["predator"],
+      "baseValue": 60, "strength": 3.7, "stamina": 40, "hookWindow": 0.9,
+      "temperament": { "rest": 1, "swim": 2, "run": 3, "dive": 5, "thrash": 1 },
+      "description": "Dives straight for the wreckage to cut your line on barnacled timbers.",
+      "hint": "Around the galleon hulls."
+    },
+    {
+      "id": "gulper_eel", "name": "Gulper Eel", "scientific": "Eurypharynx profundus", "rarity": "rare",
+      "weight": [1.0, 6.0], "length": [60, 180], "depth": [80, 150],
+      "habitats": ["abyss_edge"], "diet": ["small", "plankton"],
+      "times": ["night"],
+      "baseValue": 170, "strength": 2.4, "stamina": 20, "hookWindow": 0.9,
+      "temperament": { "rest": 3, "swim": 2, "run": 1, "dive": 3, "thrash": 4 },
+      "description": "Mostly mouth. A glowing tail tip lures prey into its pelican jaw.",
+      "hint": "Rises up The Drop at night."
+    },
+    {
+      "id": "broadbill_swordfish", "name": "Broadbill Swordfish", "scientific": "Xiphias latirostris", "rarity": "epic",
+      "weight": [50.0, 250.0], "length": [250, 450], "depth": [60, 150],
+      "habitats": ["abyss_edge"], "diet": ["predator"],
+      "times": ["night", "dusk"],
+      "baseValue": 420, "strength": 4.4, "stamina": 90, "hookWindow": 0.6,
+      "temperament": { "rest": 0, "swim": 2, "run": 5, "dive": 3, "thrash": 4 },
+      "description": "Slashes through squid shoals with a flattened bill like a broadsword.",
+      "hint": "Hunts up The Drop as darkness falls."
+    },
+    {
+      "id": "the_admiral", "name": "The Admiral", "scientific": "Epinephelus rex naufragorum", "rarity": "legendary",
+      "weight": [150.0, 320.0], "length": [220, 290], "depth": [30, 45],
+      "habitats": ["galleon"], "diet": ["predator", "crustacean"],
+      "weather": ["storm"],
+      "baseValue": 2000, "strength": 4.3, "stamina": 160, "hookWindow": 0.8,
+      "temperament": { "rest": 2, "swim": 1, "run": 1, "dive": 7, "thrash": 2 },
+      "description": "A colossal grouper wearing a crust of barnacles like an admiral's medals.",
+      "hint": "Deep in the galleon's hold. They say it only feeds in a storm."
+    },
+
+    {
+      "id": "garfish", "name": "Garfish", "scientific": "Belone viridis", "rarity": "common",
+      "weight": [0.2, 1.2], "length": [40, 90], "depth": [2, 20],
+      "habitats": ["coastal"], "diet": ["small", "plankton"],
+      "baseValue": 10, "strength": 1.9, "stamina": 6, "hookWindow": 0.8,
+      "temperament": { "rest": 1, "swim": 3, "run": 3, "dive": 0, "thrash": 4 },
+      "description": "Green bones, beak full of needles, and a habit of tail-walking.",
+      "hint": "Roams open coastal water between the harbours."
+    },
+    {
+      "id": "grey_mullet", "name": "Grey Mullet", "scientific": "Chelon griseus", "rarity": "common",
+      "weight": [0.5, 3.5], "length": [30, 65], "depth": [2, 25],
+      "habitats": ["coastal"], "diet": ["worm", "plankton"],
+      "baseValue": 14, "strength": 2.6, "stamina": 10, "hookWindow": 0.7,
+      "temperament": { "rest": 2, "swim": 4, "run": 3, "dive": 1, "thrash": 2 },
+      "description": "Notoriously finicky. Soft-mouthed — lean on it too hard and it's gone.",
+      "hint": "Cruises coastal water in loose shoals."
+    },
+    {
+      "id": "tope_shark", "name": "Tope Shark", "scientific": "Galeorhinus vagans", "rarity": "uncommon",
+      "weight": [8.0, 40.0], "length": [100, 190], "depth": [10, 35],
+      "habitats": ["coastal"], "diet": ["predator", "bottom"],
+      "baseValue": 55, "strength": 3.4, "stamina": 35, "hookWindow": 1.0,
+      "temperament": { "rest": 1, "swim": 2, "run": 5, "dive": 2, "thrash": 2 },
+      "description": "A slender roaming shark that strips line in long, unstoppable runs.",
+      "hint": "Follows the shoals along the coast."
+    },
+    {
+      "id": "flying_fish", "name": "Flying Fish", "scientific": "Exocoetus volans", "rarity": "common",
+      "weight": [0.2, 0.6], "length": [20, 40], "depth": [10, 30],
+      "habitats": ["pelagic"], "diet": ["plankton", "small"],
+      "baseValue": 15, "strength": 1.6, "stamina": 5, "hookWindow": 0.9,
+      "temperament": { "rest": 1, "swim": 3, "run": 5, "dive": 0, "thrash": 2 },
+      "description": "Glides a hundred metres on wing-like fins to escape what hunts it.",
+      "hint": "Skims the open ocean's surface."
+    },
+    {
+      "id": "skipjack_tuna", "name": "Skipjack Tuna", "scientific": "Katsuwonus fulgens", "rarity": "uncommon",
+      "weight": [2.0, 10.0], "length": [45, 90], "depth": [10, 60],
+      "habitats": ["pelagic"], "diet": ["small", "predator"],
+      "times": ["dawn", "day"],
+      "baseValue": 45, "strength": 3.6, "stamina": 20, "hookWindow": 0.7,
+      "temperament": { "rest": 0, "swim": 2, "run": 7, "dive": 2, "thrash": 1 },
+      "description": "A striped bullet of red muscle. Schools boil the surface by day.",
+      "hint": "Open ocean, in daylight."
+    },
+    {
+      "id": "ocean_sunfish", "name": "Ocean Sunfish", "scientific": "Mola errans", "rarity": "rare",
+      "weight": [100.0, 400.0], "length": [150, 300], "depth": [10, 120],
+      "habitats": ["pelagic"], "diet": ["plankton"],
+      "weather": ["clear"],
+      "baseValue": 160, "strength": 1.9, "stamina": 50, "hookWindow": 1.5,
+      "temperament": { "rest": 6, "swim": 3, "run": 0, "dive": 2, "thrash": 1 },
+      "description": "A colossal, gentle disc that basks on its side at the surface.",
+      "hint": "Basks in the open ocean on calm, clear days."
+    },
+    {
+      "id": "bluefin_tuna", "name": "Bluefin Tuna", "scientific": "Thunnus regalis", "rarity": "epic",
+      "weight": [60.0, 280.0], "length": [180, 330], "depth": [20, 150],
+      "habitats": ["pelagic"], "diet": ["predator"],
+      "times": ["dawn", "dusk"],
+      "baseValue": 480, "strength": 4.5, "stamina": 100, "hookWindow": 0.6,
+      "temperament": { "rest": 0, "swim": 2, "run": 6, "dive": 3, "thrash": 2 },
+      "description": "The ocean's great sprinter. Warm-blooded, tireless, and worth a fortune.",
+      "hint": "Hunts the open ocean at the edges of the day."
+    },
+    {
+      "id": "lancetfish", "name": "Longnose Lancetfish", "scientific": "Alepisaurus profundus", "rarity": "common",
+      "weight": [1.0, 6.0], "length": [80, 200], "depth": [50, 200],
+      "habitats": ["pelagic"], "diet": ["small", "predator", "plankton"],
+      "baseValue": 18, "strength": 2.4, "stamina": 10, "hookWindow": 1.0,
+      "temperament": { "rest": 2, "swim": 4, "run": 2, "dive": 2, "thrash": 3 },
+      "description": "A sail-finned, fang-mouthed wanderer of the deep blue. Eats almost anything.",
+      "hint": "Deep in the open ocean, at any hour."
+    },
+    {
+      "id": "blue_shark", "name": "Blue Shark", "scientific": "Prionace caerulea", "rarity": "uncommon",
+      "weight": [20.0, 120.0], "length": [180, 330], "depth": [20, 180],
+      "habitats": ["pelagic"], "diet": ["predator", "small"],
+      "baseValue": 70, "strength": 3.5, "stamina": 45, "hookWindow": 1.0,
+      "temperament": { "rest": 1, "swim": 3, "run": 4, "dive": 3, "thrash": 2 },
+      "description": "A slender indigo shark that follows ships across whole oceans.",
+      "hint": "Cruises the open ocean at all depths."
+    },
+    {
+      "id": "black_scabbardfish", "name": "Black Scabbardfish", "scientific": "Aphanopus niger", "rarity": "common",
+      "weight": [1.5, 4.0], "length": [80, 150], "depth": [60, 150],
+      "habitats": ["abyss_edge"], "diet": ["small", "predator", "bottom"],
+      "baseValue": 30, "strength": 2.6, "stamina": 12, "hookWindow": 1.1,
+      "temperament": { "rest": 2, "swim": 3, "run": 2, "dive": 3, "thrash": 3 },
+      "description": "A coppery-black ribbon with huge eyes and a mouth full of daggers.",
+      "hint": "Down the flank of The Drop."
+    },
+    {
+      "id": "abyssal_anglerfish", "name": "Abyssal Anglerfish", "scientific": "Melanocetus abyssi", "rarity": "common",
+      "weight": [1.0, 8.0], "length": [20, 60], "depth": [150, 300],
+      "habitats": ["trench_rim"], "diet": ["small", "predator"],
+      "baseValue": 28, "strength": 2.4, "stamina": 12, "hookWindow": 1.2,
+      "temperament": { "rest": 4, "swim": 2, "run": 1, "dive": 2, "thrash": 3 },
+      "description": "A lightless mouth with a glowing lure dangling over it.",
+      "hint": "Lurks on the rim of the trench."
+    },
+    {
+      "id": "frilled_shark", "name": "Frilled Shark", "scientific": "Chlamydoselachus abyssalis", "rarity": "uncommon",
+      "weight": [20.0, 60.0], "length": [150, 220], "depth": [150, 300],
+      "habitats": ["trench_rim"], "diet": ["predator"],
+      "baseValue": 90, "strength": 3.4, "stamina": 40, "hookWindow": 1.0,
+      "temperament": { "rest": 1, "swim": 3, "run": 2, "dive": 3, "thrash": 4 },
+      "description": "An eel-like shark with three hundred trident teeth. Barely changed in eighty million years.",
+      "hint": "Coils along the trench rim."
+    },
+    {
+      "id": "trench_coelacanth", "name": "Trench Coelacanth", "scientific": "Latimeria profunda", "rarity": "epic",
+      "weight": [40.0, 95.0], "length": [150, 200], "depth": [180, 300],
+      "habitats": ["trench_rim"], "diet": ["predator", "bottom"],
+      "times": ["night"],
+      "baseValue": 480, "strength": 3.6, "stamina": 70, "hookWindow": 1.0,
+      "temperament": { "rest": 3, "swim": 3, "run": 1, "dive": 4, "thrash": 1 },
+      "description": "Lobe-finned and armoured — a fish scientists swore died out with the dinosaurs.",
+      "hint": "Drifts up to the trench rim at night."
+    },
+    {
+      "id": "abyssal_grenadier", "name": "Abyssal Grenadier", "scientific": "Coryphaenoides hadalis", "rarity": "common",
+      "weight": [1.0, 5.0], "length": [50, 100], "depth": [400, 800],
+      "habitats": ["hadal", "hollow"], "diet": ["bottom", "small", "plankton"],
+      "baseValue": 30, "strength": 2.2, "stamina": 10, "hookWindow": 1.2,
+      "temperament": { "rest": 3, "swim": 4, "run": 1, "dive": 3, "thrash": 1 },
+      "description": "A rat-tailed scavenger with enormous eyes, the most common fish in the deep.",
+      "hint": "Everywhere in the deepest water."
+    },
+    {
+      "id": "hadal_snailfish", "name": "Hadal Snailfish", "scientific": "Pseudoliparis gelatus", "rarity": "uncommon",
+      "weight": [0.3, 1.5], "length": [15, 30], "depth": [500, 800],
+      "habitats": ["hadal"], "diet": ["plankton", "small"],
+      "baseValue": 90, "strength": 1.4, "stamina": 6, "hookWindow": 1.3,
+      "temperament": { "rest": 5, "swim": 4, "run": 1, "dive": 1, "thrash": 1 },
+      "description": "Pale, translucent and gelatinous. It lives deeper than any other fish.",
+      "hint": "At the very bottom of the Hadal Gate."
+    },
+    {
+      "id": "barreleye", "name": "Barreleye", "scientific": "Macropinna vitrea", "rarity": "rare",
+      "weight": [0.1, 0.5], "length": [10, 20], "depth": [400, 800],
+      "habitats": ["hadal"], "diet": ["plankton"],
+      "baseValue": 200, "strength": 1.2, "stamina": 5, "hookWindow": 0.6,
+      "temperament": { "rest": 5, "swim": 4, "run": 1, "dive": 1, "thrash": 1 },
+      "description": "Its head is a transparent dome; its green tubular eyes swivel up through it. Pearls form in its gut.",
+      "hint": "Hovers in the hadal dark. Bites so gently you'll barely notice."
+    },
+    {
+      "id": "black_dragonfish", "name": "Black Dragonfish", "scientific": "Idiacanthus noctis", "rarity": "rare",
+      "weight": [0.3, 1.5], "length": [25, 50], "depth": [400, 650],
+      "habitats": ["hadal", "hollow"], "diet": ["small", "predator"],
+      "baseValue": 220, "strength": 2.0, "stamina": 10, "hookWindow": 0.7,
+      "temperament": { "rest": 2, "swim": 2, "run": 2, "dive": 2, "thrash": 5 },
+      "description": "Jet-black, with red light organs only it can see — a hunter's searchlight.",
+      "hint": "Hunts the deep dark of the trench and the grave."
+    },
+    {
+      "id": "bonefin_cod", "name": "Bonefin Cod", "scientific": "Gadus ossarius", "rarity": "common",
+      "weight": [2.0, 12.0], "length": [50, 110], "depth": [60, 220],
+      "habitats": ["bone_field"], "diet": ["bottom", "small", "worm"],
+      "baseValue": 30, "strength": 2.9, "stamina": 16, "hookWindow": 1.1,
+      "temperament": { "rest": 2, "swim": 4, "run": 2, "dive": 3, "thrash": 1 },
+      "description": "Bleached almost white, it grows fat on what falls among the bones.",
+      "hint": "Schools through the Bone Field."
+    },
+    {
+      "id": "pale_wolffish", "name": "Pale Wolffish", "scientific": "Anarhichas pallidus", "rarity": "uncommon",
+      "weight": [5.0, 25.0], "length": [80, 150], "depth": [80, 220],
+      "habitats": ["bone_field"], "diet": ["crustacean", "bottom"],
+      "baseValue": 90, "strength": 3.3, "stamina": 30, "hookWindow": 1.0,
+      "temperament": { "rest": 3, "swim": 2, "run": 1, "dive": 3, "thrash": 4 },
+      "description": "Crushing fangs and a scowl like an old sea captain. It gnaws on bone.",
+      "hint": "Dens beneath the giant ribs."
+    },
+    {
+      "id": "ivory_ray", "name": "Ivory Ray", "scientific": "Bathyraja eburnea", "rarity": "rare",
+      "weight": [15.0, 70.0], "length": [100, 200], "depth": [120, 220],
+      "habitats": ["bone_field"], "diet": ["bottom", "crustacean"],
+      "weather": ["fog"],
+      "baseValue": 300, "strength": 3.0, "stamina": 45, "hookWindow": 1.3,
+      "temperament": { "rest": 5, "swim": 2, "run": 1, "dive": 4, "thrash": 1 },
+      "description": "Smooth and white as polished tusk. Carvers pay a fortune for its wings.",
+      "hint": "Glides over the Bone Field when fog fills the grave."
+    },
+    {
+      "id": "ghostfin_chimaera", "name": "Ghostfin Chimaera", "scientific": "Hydrolagus spectralis", "rarity": "uncommon",
+      "weight": [3.0, 15.0], "length": [70, 150], "depth": [300, 650],
+      "habitats": ["hollow"], "diet": ["bottom", "crustacean"],
+      "baseValue": 110, "strength": 2.8, "stamina": 25, "hookWindow": 1.1,
+      "temperament": { "rest": 3, "swim": 4, "run": 1, "dive": 2, "thrash": 2 },
+      "description": "A ghost shark with mirror eyes and fins like silk veils.",
+      "hint": "Glides through Matriarch's Hollow."
+    },
+    {
+      "id": "grave_shark", "name": "Grave Shark", "scientific": "Somniosus sepulcri", "rarity": "epic",
+      "weight": [150.0, 420.0], "length": [400, 650], "depth": [300, 650],
+      "habitats": ["hollow"], "diet": ["predator", "bottom"],
+      "baseValue": 750, "strength": 3.8, "stamina": 150, "hookWindow": 1.3,
+      "temperament": { "rest": 4, "swim": 3, "run": 1, "dive": 4, "thrash": 1 },
+      "description": "An ancient sleeper shark scarred white by centuries among the bones.",
+      "hint": "Circles the bottom of Matriarch's Hollow."
+    },
+    {
+      "id": "king_oarfish", "name": "King Oarfish", "scientific": "Regalecus rex", "rarity": "legendary",
+      "weight": [60.0, 220.0], "length": [500, 900], "depth": [120, 200],
+      "habitats": ["pelagic"], "diet": ["plankton", "small"],
+      "times": ["night"], "weather": ["storm"],
+      "baseValue": 2400, "strength": 3.4, "stamina": 120, "hookWindow": 0.9,
+      "temperament": { "rest": 3, "swim": 3, "run": 1, "dive": 3, "thrash": 3 },
+      "description": "A silver ribbon crowned with crimson spines — the sea serpent of a thousand sailors' tales.",
+      "hint": "Rises from the deep blue only on storm-wracked nights."
+    }
+  ]
+}

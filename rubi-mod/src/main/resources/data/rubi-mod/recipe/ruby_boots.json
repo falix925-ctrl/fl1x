@@ -1,0 +1,6 @@
+{
+    "type": "minecraft:crafting_shaped",
+    "pattern": ["   ", "R R", "R R"],
+    "key": { "R": { "item": "rubi-mod:ruby" } },
+    "result": { "id": "rubi-mod:ruby_boots", "count": 1 }
+}

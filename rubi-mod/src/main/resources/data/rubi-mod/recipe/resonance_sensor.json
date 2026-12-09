@@ -1,0 +1,12 @@
+{
+    "type": "minecraft:crafting_shaped",
+    "category": "redstone",
+    "pattern": [" R ", "SAS", "CCC"],
+    "key": {
+        "R": { "item": "rubi-mod:ruby" },
+        "S": { "item": "minecraft:redstone" },
+        "A": { "item": "minecraft:amethyst_shard" },
+        "C": { "item": "minecraft:cobbled_deepslate" }
+    },
+    "result": { "id": "rubi-mod:resonance_sensor", "count": 1 }
+}
