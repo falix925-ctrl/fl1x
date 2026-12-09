@@ -1,0 +1,6 @@
+{
+    "type": "minecraft:crafting_shaped",
+    "pattern": ["RRR", " S ", " S "],
+    "key": { "R": "rubi-mod:ruby", "S": "minecraft:stick" },
+    "result": { "id": "rubi-mod:ruby_pickaxe", "count": 1 }
+}

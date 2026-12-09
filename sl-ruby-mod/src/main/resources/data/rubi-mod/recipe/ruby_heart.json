@@ -1,0 +1,9 @@
+{
+    "type": "minecraft:crafting_shaped",
+    "pattern": [" F ", "FMF", " F "],
+    "key": {
+        "F": { "item": "rubi-mod:ruby_shard" },
+        "M": { "item": "minecraft:honey_bottle" }
+    },
+    "result": { "id": "rubi-mod:ruby_heart", "count": 1 }
+}

@@ -1,0 +1,20 @@
+{
+    "variants": {
+        "power=0": { "model": "rubi-mod:block/resonance_sensor" },
+        "power=1": { "model": "rubi-mod:block/resonance_sensor_active" },
+        "power=2": { "model": "rubi-mod:block/resonance_sensor_active" },
+        "power=3": { "model": "rubi-mod:block/resonance_sensor_active" },
+        "power=4": { "model": "rubi-mod:block/resonance_sensor_active" },
+        "power=5": { "model": "rubi-mod:block/resonance_sensor_active" },
+        "power=6": { "model": "rubi-mod:block/resonance_sensor_active" },
+        "power=7": { "model": "rubi-mod:block/resonance_sensor_active" },
+        "power=8": { "model": "rubi-mod:block/resonance_sensor_active" },
+        "power=9": { "model": "rubi-mod:block/resonance_sensor_active" },
+        "power=10": { "model": "rubi-mod:block/resonance_sensor_active" },
+        "power=11": { "model": "rubi-mod:block/resonance_sensor_active" },
+        "power=12": { "model": "rubi-mod:block/resonance_sensor_active" },
+        "power=13": { "model": "rubi-mod:block/resonance_sensor_active" },
+        "power=14": { "model": "rubi-mod:block/resonance_sensor_active" },
+        "power=15": { "model": "rubi-mod:block/resonance_sensor_active" }
+    }
+}

@@ -1,0 +1,12 @@
+{
+    "parent": "minecraft:block/cube",
+    "textures": {
+        "particle": "rubi-mod:block/ruby_cell_full",
+        "north": "rubi-mod:block/ruby_cell_front",
+        "south": "rubi-mod:block/ruby_cell_back",
+        "east": "rubi-mod:block/ruby_cell_full",
+        "west": "rubi-mod:block/ruby_cell_full",
+        "up": "rubi-mod:block/ruby_cell_full",
+        "down": "rubi-mod:block/ruby_cell_full"
+    }
+}

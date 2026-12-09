@@ -1,0 +1,14 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "rubi-mod:ruby"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "rubi-mod:ruby"
+      }
+    ]
+  }
+}

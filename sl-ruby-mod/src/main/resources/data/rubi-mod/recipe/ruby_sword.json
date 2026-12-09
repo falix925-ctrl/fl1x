@@ -1,0 +1,6 @@
+{
+    "type": "minecraft:crafting_shaped",
+    "pattern": ["R", "R", "S"],
+    "key": { "R": { "item": "rubi-mod:ruby" }, "S": { "item": "minecraft:stick" } },
+    "result": { "id": "rubi-mod:ruby_sword", "count": 1 }
+}

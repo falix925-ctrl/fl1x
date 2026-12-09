@@ -1,0 +1,5 @@
+{
+    "type": "minecraft:stonecutting",
+    "ingredient": { "item": "rubi-mod:ruby" },
+    "result": { "id": "rubi-mod:ruby_shard", "count": 4 }
+}

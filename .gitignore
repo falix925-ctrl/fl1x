@@ -5,5 +5,13 @@ rubi-mod/.gradle/
 rubi-mod/build/
 rubi-mod/bin/
 rubi-mod/run/
+sl-ruby-mod/.gradle/
+sl-ruby-mod/build/
+sl-ruby-mod/bin/
+sl-ruby-mod/run/
+rubi-mod-26.4/.gradle/
+rubi-mod-26.4/build/
+rubi-mod-26.4/bin/
+rubi-mod-26.4/run/
 .vscode/
 .idea/

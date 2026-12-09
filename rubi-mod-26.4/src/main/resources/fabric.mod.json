@@ -1,0 +1,28 @@
+
+{
+    "schemaVersion": 1,
+    "id": "rubi-mod",
+    "version": "${version}",
+    "name": "Rubi Mod",
+    "description": "Adds ruby and the resonance system: blocks that detect the physical movement of entities and turn it into redstone signals.",
+    "authors": [
+        "falix"
+    ],
+    "license": "CC0-1.0",
+    "icon": "assets/rubi-mod/icon.png",
+    "environment": "*",
+    "entrypoints": {
+        "main": [
+            "me.falix.rubimod.RubiMod"
+        ],
+        "client": [
+            "me.falix.rubimod.client.RubiModClient"
+        ]
+    },
+    "depends": {
+        "fabricloader": ">=0.20.1",
+        "minecraft": "~26.4",
+        "java": ">=25",
+        "fabric-api": "*"
+    }
+}

@@ -1,0 +1,20 @@
+{
+    "block.resonance_sensor.resonate": {
+        "subtitle": "subtitles.rubi-mod.block.resonance_sensor.resonate",
+        "sounds": [
+            "minecraft:block/amethyst/resonate1",
+            "minecraft:block/amethyst/resonate2",
+            "minecraft:block/amethyst/resonate3",
+            "minecraft:block/amethyst/resonate4"
+        ]
+    },
+    "block.ruby_cell.discharge": {
+        "subtitle": "subtitles.rubi-mod.block.ruby_cell.discharge",
+        "sounds": [
+            "minecraft:block/amethyst/break1",
+            "minecraft:block/amethyst/break2",
+            "minecraft:block/amethyst/break3",
+            "minecraft:block/amethyst/break4"
+        ]
+    }
+}

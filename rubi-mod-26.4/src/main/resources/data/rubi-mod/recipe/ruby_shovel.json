@@ -1,0 +1,6 @@
+{
+    "type": "minecraft:crafting_shaped",
+    "pattern": ["R", "S", "S"],
+    "key": { "R": "rubi-mod:ruby", "S": "minecraft:stick" },
+    "result": { "id": "rubi-mod:ruby_shovel", "count": 1 }
+}

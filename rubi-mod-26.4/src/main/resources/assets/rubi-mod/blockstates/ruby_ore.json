@@ -1,0 +1,5 @@
+{
+    "variants": {
+        "": { "model": "rubi-mod:block/ruby_ore" }
+    }
+}

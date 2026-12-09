@@ -1,0 +1,11 @@
+{
+    "required": true,
+    "package": "me.falix.rubimod.mixin.client",
+    "compatibilityLevel": "JAVA_21",
+    "client": [
+        "GuiGraphicsMixin"
+    ],
+    "injectors": {
+        "defaultRequire": 1
+    }
+}

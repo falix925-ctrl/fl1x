@@ -1,0 +1,11 @@
+{
+    "type": "minecraft:crafting_shaped",
+    "category": "redstone",
+    "pattern": ["GRG", "RAR", "GRG"],
+    "key": {
+        "G": { "item": "minecraft:glass" },
+        "R": { "item": "rubi-mod:ruby" },
+        "A": { "item": "minecraft:amethyst_shard" }
+    },
+    "result": { "id": "rubi-mod:ruby_cell", "count": 1 }
+}

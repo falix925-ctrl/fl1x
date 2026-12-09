@@ -1,0 +1,6 @@
+{
+    "type": "minecraft:crafting_shaped",
+    "pattern": ["R R", "RRR", "RRR"],
+    "key": { "R": "rubi-mod:ruby" },
+    "result": { "id": "rubi-mod:ruby_chestplate", "count": 1 }
+}
