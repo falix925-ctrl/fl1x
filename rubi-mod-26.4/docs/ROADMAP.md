@@ -4,6 +4,17 @@
 > Future design reference. **Not to be implemented until the Resonance
 > system is complete and stable.** Nothing here is final.
 
+## Status (December 2026)
+
+- **Ruby Charging — foundations and first applications are implemented:**
+  per-tool charge stored as a data component (`item/charge/`), gain from
+  movement using the sensor's movement rules, decay, a charge bar on the
+  item icon, charge-spending tool abilities, and the **Ruby Cell** block
+  (charged by adjacent Resonance Sensors, released by redstone into
+  springs, cart boosts or tool recharging). See the README for the rules.
+- **Still open:** charge-consuming machinery, and everything under
+  Bloodstone Ecology and Integration below.
+
 ## Design philosophy
 
 | System | Main purpose |
@@ -73,7 +84,7 @@ Ruby deposits influence their surroundings.
 - Prioritise performance and vanilla-like behaviour.
 - Present trade-offs before implementing ambiguous mechanics.
 
-## Notes on the current code (as of the first Resonance Sensor)
+## Notes on the current code (written at the first Resonance Sensor, before charging)
 
 - `ResonanceSensorBlockEntity` already computes a per-entity movement
   strength each scan. That value is the natural input for charging from
