@@ -193,6 +193,26 @@ func TestFutureSaveVersionRejected(t *testing.T) {
 	}
 }
 
+// A newer save must be refused even when an older backup exists: falling back
+// would silently roll the player back and move the good save aside.
+func TestFutureSaveVersionIgnoresBackup(t *testing.T) {
+	g := newGame(t)
+	path := filepath.Join(t.TempDir(), "save.json")
+	if err := g.Save(path + ".bak"); err != nil {
+		t.Fatal(err)
+	}
+	future := []byte(`{"version": 99, "player": {"name": "x"}}`)
+	if err := os.WriteFile(path, future, 0o644); err != nil {
+		t.Fatal(err)
+	}
+	if _, _, err := game.Load(g.Content, path); err == nil {
+		t.Error("a save from a newer version should not fall back to the backup")
+	}
+	if raw, err := os.ReadFile(path); err != nil || string(raw) != string(future) {
+		t.Errorf("the newer save should be left in place, got %q, %v", raw, err)
+	}
+}
+
 func TestSleepAdvancesDay(t *testing.T) {
 	g := newGame(t)
 	g.Sleep()

@@ -83,14 +83,19 @@ func SaveExists(path string) bool {
 	return false
 }
 
-// Load reads a save. If the main file is corrupt it falls back to the backup,
-// and reports that it did so through the returned warning.
+// Load reads a save. If the main file is corrupt or missing it falls back to
+// the backup, and reports that it did so through the returned warning.
 func Load(c *Content, path string) (g *Game, warning string, err error) {
 	g, err = loadFile(c, path)
 	if err == nil {
 		return g, "", nil
 	}
 	if errors.Is(err, ErrNoSave) && !SaveExists(path) {
+		return nil, "", err
+	}
+	if !errors.Is(err, ErrNoSave) && !errors.Is(err, ErrCorrupt) {
+		// The file may be fine (a newer version's save, or one we can't read
+		// right now), so don't replace it with an older backup.
 		return nil, "", err
 	}
 	bg, bErr := loadFile(c, path+".bak")
