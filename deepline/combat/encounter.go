@@ -197,6 +197,10 @@ func (e *Encounter) Fire() bool {
 				e.end(PhaseVictory, "The great body shudders and goes still. You've done it!")
 				return true
 			}
+			if e.Bolts == 0 {
+				e.outOfBolts()
+				return true
+			}
 			e.Phase = PhaseStruggle
 			e.Stamina = e.MaxStamina * cycleRefill
 			e.Message = "Bolts strike home! It tears free and sounds — wounded, and furious."
@@ -204,14 +208,22 @@ func (e *Encounter) Fire() bool {
 			return true
 		}
 		e.Message = "A direct hit! The bolt sinks deep."
+		if e.Bolts == 0 {
+			e.outOfBolts()
+		}
 		return true
 	}
 	e.Stamina = math.Min(e.MaxStamina, e.Stamina+e.MaxStamina*missPenalty)
 	e.Message = "Miss! The bolt glances off armoured hide."
 	if e.Bolts == 0 {
-		e.end(PhaseEscaped, "Out of harpoon bolts. It slips beneath the waves and is gone.")
+		e.outOfBolts()
 	}
 	return false
+}
+
+// outOfBolts ends the hunt: without bolts it can't be won.
+func (e *Encounter) outOfBolts() {
+	e.end(PhaseEscaped, "Out of harpoon bolts. It slips beneath the waves and is gone.")
 }
 
 // GiveUp cuts the line and ends the hunt.

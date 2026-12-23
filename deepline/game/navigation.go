@@ -316,7 +316,8 @@ func (g *Game) BuyFuel(litres float64) (float64, int, error) {
 		}
 		return 0, 0, errors.New("you can't afford any fuel")
 	}
-	cost := int(math.Ceil(litres * price))
+	// Rounding must not push the price past what the player has.
+	cost := min(g.Player.Money, int(math.Ceil(litres*price)))
 	g.Player.Money -= cost
 	g.Player.Fuel += litres
 	return litres, cost, nil
@@ -347,7 +348,7 @@ func (g *Game) Repair() (int, error) {
 	if points <= 0 {
 		return 0, errors.New("you can't afford any repairs")
 	}
-	cost := int(math.Ceil(points * g.repairPrice(r)))
+	cost := min(g.Player.Money, int(math.Ceil(points*g.repairPrice(r))))
 	g.Player.Money -= cost
 	g.Player.Hull += points
 	g.Logf("The shipwright patches %.0f points of hull for %d cr.", points, cost)
@@ -366,13 +367,14 @@ func (g *Game) BuyBoat(id string) (string, error) {
 	if !ok {
 		return "", errors.New("unknown boat")
 	}
+	hold := g.Content.Equipment.Fitted(b, g.Player.Fittings).Hold
 	switch {
 	case b.ID == g.Player.Boat:
 		return "", errors.New("that's the boat you already have")
 	case g.Player.Level < b.MinLevel:
 		return "", fmt.Errorf("requires angler level %d", b.MinLevel)
-	case len(g.Player.Hold) > b.Hold:
-		return "", fmt.Errorf("its hold only takes %d fish; sell some first", b.Hold)
+	case len(g.Player.Hold) > hold:
+		return "", fmt.Errorf("its hold only takes %d fish; sell some first", hold)
 	}
 	cost := b.Price - g.TradeIn()
 	if g.Player.Money < cost {
