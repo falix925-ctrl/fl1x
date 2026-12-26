@@ -26,6 +26,14 @@ type portItem struct {
 	label string
 }
 
+// tierNotes says which water each boat tier opens up.
+var tierNotes = map[int]string{
+	1: "Coastal water only.",
+	2: "Can cross the open ocean.",
+	3: "Can break through pack ice.",
+	4: "Can cross the abyssal swell.",
+}
+
 func (m Model) portItems() []portItem {
 	g := m.g
 	var items []portItem
@@ -167,8 +175,7 @@ func (m Model) viewPort(w, h int) string {
 		b.WriteString("\n\n" + sText.Bold(true).Render(boat.Name) + "\n" + sDim.Render(boat.Description) + "\n")
 		b.WriteString(fmt.Sprintf("Price %s · trade-in %s · you pay %s · needs level %d",
 			money(boat.Price), money(g.TradeIn()), money(max(0, net)), boat.MinLevel))
-		tierNote := map[int]string{1: "Coastal water only.", 2: "Can cross the open ocean.", 3: "Can break through pack ice."}[boat.Tier]
-		b.WriteString("\n" + sKey.Render(tierNote))
+		b.WriteString("\n" + sKey.Render(tierNotes[boat.Tier]))
 	}
 	return panel("Harbour services — "+r.Name, b.String(), min(w, 96))
 }

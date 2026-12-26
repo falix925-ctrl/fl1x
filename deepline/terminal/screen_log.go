@@ -7,6 +7,7 @@ import (
 	tea "github.com/charmbracelet/bubbletea"
 	"github.com/charmbracelet/lipgloss"
 
+	"deepline/equipment"
 	"deepline/quests"
 	"deepline/world"
 )
@@ -224,7 +225,7 @@ func (m Model) viewQuests(w, h int) string {
 	}
 	d.WriteString("\n" + sGold.Render(fmt.Sprintf("Reward: %d cr, %d XP", q.Reward.Money, q.Reward.XP)))
 	for _, it := range q.Reward.Items {
-		d.WriteString(sGold.Render(fmt.Sprintf(", %d × %s", it.Count, it.ID)))
+		d.WriteString(sGold.Render(fmt.Sprintf(", %d × %s", it.Count, m.itemName(equipment.Slot(it.Slot), it.ID))))
 	}
 	if q.TurnIn != "" {
 		if r, ok := g.Content.Atlas.Region(q.TurnIn); ok {
