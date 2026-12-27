@@ -96,6 +96,8 @@ func (m Model) keyNav(k tea.KeyMsg) (tea.Model, tea.Cmd) {
 func (m *Model) handleNavErr(err error) {
 	switch {
 	case err == nil:
+	case errors.Is(err, game.ErrOutOfFuel) && !m.g.Stranded():
+		m.setFlash("Not enough fuel to set out. Refuel under Harbour services first.", true)
 	case errors.Is(err, game.ErrOutOfFuel):
 		if port, fee, ok := m.g.TowQuote(); ok {
 			m.setFlash(fmt.Sprintf("Out of fuel! Press R to radio for a tow to %s (%d cr).", port.Name, fee), true)

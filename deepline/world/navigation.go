@@ -11,6 +11,15 @@ type Vessel struct {
 	HullFrac float64 // current hull integrity, 0..1
 }
 
+// Burn is the fuel use in litres per nautical mile in the given weather:
+// heavy seas burn more.
+func (v Vessel) Burn(w *WeatherType) float64 {
+	if w.HullDamage > 0 {
+		return v.FuelBurn * 1.3
+	}
+	return v.FuelBurn
+}
+
 // Leg is the cost of moving one tile.
 type Leg struct {
 	Nm         float64
@@ -45,11 +54,7 @@ func (c *Chart) Leg(a, b Point, v Vessel, w *WeatherType) Leg {
 	}
 	leg.Knots = math.Max(minKnots, speed)
 	leg.Minutes = max(1, int(math.Round(nm/leg.Knots*60)))
-	burn := v.FuelBurn
-	if w.HullDamage > 0 {
-		burn *= 1.3
-	}
-	leg.Fuel = nm * burn
+	leg.Fuel = nm * v.Burn(w)
 	leg.HullDamage = w.HullDamage * v.Armor
 	return leg
 }

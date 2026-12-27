@@ -242,12 +242,13 @@ func (g *Game) logLevels(levels int) {
 	}
 }
 
-// Stranded reports whether the boat is at sea without fuel for another tile.
+// Stranded reports whether the boat is at sea without fuel for another tile
+// in any direction, in the current weather.
 func (g *Game) Stranded() bool {
 	if _, here := g.Here(); here && g.HasService(world.ServiceFuel) {
 		return false
 	}
-	return g.Player.Fuel < g.Boat().FuelBurn*g.Content.Atlas.Chart.TileNm*math.Sqrt2
+	return g.Player.Fuel < g.vessel().Burn(g.Weather())*g.Content.Atlas.Chart.TileNm*math.Sqrt2
 }
 
 // TowQuote returns the nearest port with fuel and the fee to be towed there.
