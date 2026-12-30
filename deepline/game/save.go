@@ -26,6 +26,7 @@ const SaveVersion = 4
 var (
 	ErrNoSave  = errors.New("no save file")
 	ErrCorrupt = errors.New("save file is corrupt")
+	ErrNewer   = errors.New("save was made by a newer version of the game")
 )
 
 type saveFile struct {
@@ -84,13 +85,14 @@ func SaveExists(path string) bool {
 }
 
 // Load reads a save. If the main file is corrupt it falls back to the backup,
-// and reports that it did so through the returned warning.
+// and reports that it did so through the returned warning. A save from a newer
+// version is healthy, so it is refused and left untouched instead.
 func Load(c *Content, path string) (g *Game, warning string, err error) {
 	g, err = loadFile(c, path)
 	if err == nil {
 		return g, "", nil
 	}
-	if errors.Is(err, ErrNoSave) && !SaveExists(path) {
+	if errors.Is(err, ErrNewer) || (errors.Is(err, ErrNoSave) && !SaveExists(path)) {
 		return nil, "", err
 	}
 	bg, bErr := loadFile(c, path+".bak")
@@ -172,7 +174,7 @@ func migrate(sf *saveFile) error {
 	case sf.Version >= 1 && sf.Version <= SaveVersion:
 		return nil
 	case sf.Version > SaveVersion:
-		return fmt.Errorf("save was made by a newer version of the game (v%d)", sf.Version)
+		return fmt.Errorf("%w (v%d)", ErrNewer, sf.Version)
 	default:
 		return fmt.Errorf("%w: unknown version %d", ErrCorrupt, sf.Version)
 	}

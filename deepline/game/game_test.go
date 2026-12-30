@@ -1,6 +1,7 @@
 package game_test
 
 import (
+	"errors"
 	"math/rand/v2"
 	"os"
 	"path/filepath"
@@ -190,6 +191,26 @@ func TestFutureSaveVersionRejected(t *testing.T) {
 	}
 	if _, _, err := game.Load(g.Content, path); err == nil {
 		t.Error("a save from a newer version should not load")
+	}
+}
+
+// A newer save must be refused even when an older, loadable backup exists:
+// falling back would discard progress and rename a healthy file as corrupt.
+func TestFutureSaveNotReplacedByBackup(t *testing.T) {
+	g := newGame(t)
+	path := filepath.Join(t.TempDir(), "save.json")
+	if err := g.Save(path + ".bak"); err != nil {
+		t.Fatal(err)
+	}
+	future := []byte(`{"version": 99, "player": {"name": "X"}}`)
+	if err := os.WriteFile(path, future, 0o644); err != nil {
+		t.Fatal(err)
+	}
+	if _, _, err := game.Load(g.Content, path); !errors.Is(err, game.ErrNewer) {
+		t.Errorf("Load error = %v, want ErrNewer", err)
+	}
+	if raw, err := os.ReadFile(path); err != nil || string(raw) != string(future) {
+		t.Errorf("newer save was not left in place (err %v)", err)
 	}
 }
 
