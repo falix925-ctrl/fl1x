@@ -7,6 +7,7 @@ import me.falix.rubimod.sound.ModSounds;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.protocol.game.ClientboundSetEntityMotionPacket;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
@@ -185,7 +186,11 @@ public class RubyCellBlockEntity extends BlockEntity {
             Vec3 motion = entity.getDeltaMovement();
             entity.setDeltaMovement(motion.x, Math.max(motion.y, vy), motion.z);
             entity.setOnGround(false);
-            entity.needsSync = true; // sends the new velocity to players' clients
+            entity.needsSync = true; // sends the new velocity to clients tracking the entity
+            if (entity instanceof ServerPlayer player) {
+                // Players simulate their own movement, so the launched player must be told explicitly.
+                player.connection.send(new ClientboundSetEntityMotionPacket(player));
+            }
             if (entity instanceof LivingEntity living) {
                 RubyCellLaunches.track(living);
             }

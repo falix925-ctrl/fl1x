@@ -167,3 +167,23 @@ func TestRosterValidation(t *testing.T) {
 }
 
 func withHull(g combat.Gear, hull float64) combat.Gear { g.Hull = hull; return g }
+
+// A hit with the last bolt that doesn't finish the leviathan must end the
+// hunt, just like a miss does: there is no way left to win it.
+func TestLastBoltHitEndsHunt(t *testing.T) {
+	def, ok := roster(t).Get("trench_wyrm")
+	if !ok {
+		t.Fatal("no trench wyrm")
+	}
+	for _, hits := range []int{0, def.Harpoon.Hits - 1} { // mid-wound, and wounding but not killing
+		e := combat.New(def, combat.Gear{Bolts: 1, Hull: 100}, rand.New(rand.NewPCG(1, 2)))
+		e.Phase, e.Hits = combat.PhaseHarpoon, hits
+		e.WeakStart, e.Reticle = 0, 0
+		if !e.Fire() {
+			t.Fatal("shot should hit")
+		}
+		if e.Phase != combat.PhaseEscaped {
+			t.Errorf("starting from %d hits: out of bolts but the hunt goes on (phase %v)", hits, e.Phase)
+		}
+	}
+}

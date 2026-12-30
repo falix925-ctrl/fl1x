@@ -180,6 +180,7 @@ func (m Model) viewShop(w, h int) string {
 	cat := m.content.Equipment
 	slot := equipment.Slots[m.tab]
 	items := m.shopItems(slot)
+	discount := m.g.Discount()
 	var b strings.Builder
 	b.WriteString(m.tabs() + "\n\n")
 	for i, it := range items {
@@ -194,8 +195,9 @@ func (m Model) viewShop(w, h int) string {
 		case p.Level < it.MinLevel:
 			tag = sBad.Render(fmt.Sprintf("needs Lv %d", it.MinLevel))
 		}
-		price := commas(it.Price) + " cr"
-		if it.Price == 0 {
+		cost := economy.Price(it.Price, discount) // what Buy will charge
+		price := commas(cost) + " cr"
+		if cost == 0 {
 			price = "—"
 		}
 		row := fmt.Sprintf("%-22s %10s  ", it.Name, price)

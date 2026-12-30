@@ -98,9 +98,9 @@ Every conversion loses charge, so movement loops always run down.
 Tuning constants live at the top of
 `src/main/java/me/falix/rubimod/block/charge/RubyCellBlockEntity.java`.
 
-Textures expected (not yet drawn): `ruby_cell_empty/low/medium/high/full`
-(sides, per charge stage), `ruby_cell_front` (release input) and
-`ruby_cell_back` (pulse output), in `assets/rubi-mod/textures/block/`.
+Textures: `ruby_cell_empty/low/medium/high/full` (sides; a ruby window
+that fills up with each charge stage), `ruby_cell_front` (release input)
+and `ruby_cell_back` (pulse output), in `assets/rubi-mod/textures/block/`.
 
 ## Building
 

@@ -107,6 +107,13 @@ func (m *Model) save() {
 func (m *Model) go_(s screen) {
 	m.scr = s
 	m.tab = 0
+	// Remembered cursors can point past the end of a list that has changed.
+	switch s {
+	case scrShop:
+		m.cursors[s] = 0 // back on the first category
+	case scrHold:
+		m.clampCursor(len(m.g.Player.Hold))
+	}
 }
 
 func (m Model) cursor() int { return m.cursors[m.scr] }

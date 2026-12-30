@@ -188,8 +188,8 @@ Current pacing (normal skill, about 20 minutes of real play per in-game day):
 | Ice-class Cutter | 14–18 |
 | Level 7 and top-tier gear | 26–34 |
 | First legendary | 22–84 (about one per 90 days, more if you hunt) |
-| Quests completed by day 90 | 16–19 of 19 |
-| Contracts | 50–60 taken, 50–80% fulfilled |
+| Quests completed by day 90 | 23–24 of 24 |
+| Contracts by day 90 | 31–36 taken, 30–65% fulfilled |
 | Expedition Ship | 64–69 |
 | Trench Wyrm / Stormcaller / Pale Matriarch defeated | ~70 / 73–82 / 85–93 |
 | Full completion (normal) | ~90 days, about 30 h of play (casual about 45 h) |

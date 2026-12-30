@@ -120,7 +120,7 @@ func GenerateBoard(codex *fishing.Codex, in BoardInput) []Contract {
 		}
 		mult := 2.4
 		if rng.Float64() < 0.35 {
-			c.MinWeight = math.Round(s.AvgWeight()*10) / 10
+			c.MinWeight = roundWeight(s.AvgWeight())
 			mult += 1.0 // big fish only — harder
 		}
 		if !in.Local[id] {
@@ -130,6 +130,15 @@ func GenerateBoard(codex *fishing.Codex, in BoardInput) []Contract {
 		out = append(out, c)
 	}
 	return out
+}
+
+// roundWeight tidies a weight in kg: to 100 g, or to 10 g below 1 kg, where
+// coarser rounding could ask for more than a small species ever weighs.
+func roundWeight(kg float64) float64 {
+	if kg < 1 {
+		return math.Round(kg*100) / 100
+	}
+	return math.Round(kg*10) / 10
 }
 
 // Board returns today's offers at a region, minus those already accepted.

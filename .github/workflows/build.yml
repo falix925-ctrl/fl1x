@@ -1,0 +1,64 @@
+# CI for every project in this repository.
+#
+# GitHub only runs workflows from the repository root, so the per-project
+# files under <project>/.github/workflows/ are never picked up. This workflow
+# builds each project from its own directory instead.
+
+name: build
+on: [pull_request, push]
+
+jobs:
+  deepline:
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: deepline
+    steps:
+      - name: checkout repository
+        uses: actions/checkout@v6
+      - name: setup go
+        uses: actions/setup-go@v6
+        with:
+          go-version-file: deepline/go.mod
+          cache-dependency-path: deepline/go.sum
+      - name: check formatting
+        run: test -z "$(gofmt -l .)" || { gofmt -l .; exit 1; }
+      - name: vet
+        run: go vet ./...
+      - name: test
+        run: go test ./...
+
+  mods:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - project: rubi-mod
+            java: '21'
+          - project: sl-ruby-mod
+            java: '21'
+          - project: rubi-mod-26.4
+            java: '25'
+    defaults:
+      run:
+        working-directory: ${{ matrix.project }}
+    steps:
+      - name: checkout repository
+        uses: actions/checkout@v6
+      - name: validate gradle wrapper
+        uses: gradle/actions/wrapper-validation@v6
+      - name: setup jdk
+        uses: actions/setup-java@v5
+        with:
+          java-version: ${{ matrix.java }}
+          distribution: 'microsoft'
+      - name: make gradle wrapper executable
+        run: chmod +x ./gradlew
+      - name: build
+        run: ./gradlew build
+      - name: capture build artifacts
+        uses: actions/upload-artifact@v7
+        with:
+          name: ${{ matrix.project }}
+          path: ${{ matrix.project }}/build/libs/

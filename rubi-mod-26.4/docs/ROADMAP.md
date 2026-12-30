@@ -12,9 +12,8 @@
   item icon, charge-spending tool abilities, and the **Ruby Cell** block
   (charged by adjacent Resonance Sensors, released by redstone into
   springs, cart boosts or tool recharging). See the README for the rules.
-- **Still open:** Ruby Cell textures (`ruby_cell_*` are referenced by the
-  models but not drawn yet), charge-consuming machinery, and everything
-  under Bloodstone Ecology and Integration below.
+- **Still open:** charge-consuming machinery, and everything under
+  Bloodstone Ecology and Integration below.
 
 ## Design philosophy
 
