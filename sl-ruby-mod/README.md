@@ -116,7 +116,7 @@ Requires JDK 21.
 ./gradlew build
 ```
 
-The installable mod JAR is `build/libs/rubi-mod-<version>.jar` (not the
+The installable mod JAR is `build/libs/sl-ruby-mod-<version>.jar` (not the
 `-sources.jar`, and not anything in `build/devlibs/`).
 
 ## License
