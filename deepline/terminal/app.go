@@ -41,6 +41,7 @@ const (
 	sidebarW   = 30
 	tickPeriod = 100 * time.Millisecond
 	tickDT     = 0.1
+	maxNameLen = 18
 )
 
 type tickMsg struct{ id int }
@@ -275,12 +276,9 @@ func (m Model) keyName(k tea.KeyMsg) (tea.Model, tea.Cmd) {
 			m.nameInput = string(r[:len(r)-1])
 		}
 	case tea.KeyRunes, tea.KeySpace:
-		if len([]rune(m.nameInput)) < 18 {
-			m.nameInput += string(k.Runes)
-			if k.Type == tea.KeySpace {
-				m.nameInput += " "
-			}
-		}
+		// A space arrives with its rune set, and a paste as many runes at once.
+		r := append([]rune(m.nameInput), k.Runes...)
+		m.nameInput = string(r[:min(len(r), maxNameLen)])
 	}
 	return m, nil
 }
