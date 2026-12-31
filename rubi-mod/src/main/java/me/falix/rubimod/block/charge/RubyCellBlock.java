@@ -150,6 +150,15 @@ public class RubyCellBlock extends BaseEntityBlock {
         }
     }
 
+    /** Broken mid-pulse: whatever the back face was powering must notice that the signal is gone. */
+    @Override
+    protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean movedByPiston) {
+        if (!level.isClientSide && !state.is(newState.getBlock()) && state.getValue(PULSING)) {
+            updateBack(level, pos, state);
+        }
+        super.onRemove(state, level, pos, newState, movedByPiston);
+    }
+
     private void updateBack(Level level, BlockPos pos, BlockState state) {
         Direction facing = state.getValue(FACING);
         BlockPos back = pos.relative(facing.getOpposite());
