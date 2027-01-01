@@ -6,6 +6,7 @@ import (
 	"strings"
 
 	tea "github.com/charmbracelet/bubbletea"
+	"github.com/charmbracelet/lipgloss"
 
 	"deepline/world"
 )
@@ -139,7 +140,10 @@ func (m Model) viewPort(w, h int) string {
 	r, _ := g.Here()
 	items := m.portItems()
 	cur := min(m.cursor(), max(0, len(items)-1))
-	var rows []string
+	width := min(w, 96)
+	wrap := lipgloss.NewStyle().Width(width - 4) // inside the panel's border and padding
+	var rows []string                            // one per line on screen
+	curRow := 0
 	lastKind := portKind(-1)
 	var b strings.Builder
 	for i, it := range items {
@@ -156,12 +160,13 @@ func (m Model) viewPort(w, h int) string {
 			line += " " + sGood.Render("(yours)")
 		}
 		if i == cur {
-			rows = append(rows, sSel.Render("▶ ")+line)
+			curRow = len(rows)
+			line = sSel.Render("▶ ") + line
 		} else {
-			rows = append(rows, "  "+line)
+			line = "  " + line
 		}
+		rows = append(rows, strings.Split(wrap.Render(line), "\n")...)
 	}
-	b.WriteString(strings.Join(rows, "\n"))
 	if d := m.g.Discount(); d > 0 {
 		b.WriteString("\n\n" + sGood.Render(fmt.Sprintf("Your standing here earns a %.0f%% discount on fuel, repairs and fittings.", d*100)))
 	}
@@ -177,5 +182,13 @@ func (m Model) viewPort(w, h int) string {
 			money(boat.Price), money(g.TradeIn()), money(max(0, net)), boat.MinLevel))
 		b.WriteString("\n" + sKey.Render(tierNotes[boat.Tier]))
 	}
-	return panel("Harbour services — "+r.Name, b.String(), min(w, 96))
+	// The list scrolls in whatever height the details below it leave free.
+	details := b.String()
+	free := h - 3 // border and title
+	if details != "" {
+		details = wrap.Render(details)
+		free -= lipgloss.Height(details) - 1 // it starts with the list's line break
+	}
+	start, end := window(len(rows), curRow, max(3, free))
+	return panel("Harbour services — "+r.Name, strings.Join(rows[start:end], "\n")+details, width)
 }
