@@ -47,41 +47,56 @@ func (m Model) viewHuntPrep(w, h int) string {
 		return panel("Leviathan hunt", sDim.Render("No leviathan lives in these waters."), min(w, 80))
 	}
 	cur := min(m.cursor(), len(levs)-1)
-	var b strings.Builder
+	var names []string
 	for i, l := range levs {
 		label := l.FullName()
 		if m.g.Player.Defeated(l.ID) {
 			label += sGood.Render("  ✓ defeated")
 		}
 		if i == cur {
-			b.WriteString(sSel.Render("▶ "+label) + "\n")
+			names = append(names, sSel.Render("▶ "+label))
 		} else {
-			b.WriteString("  " + label + "\n")
+			names = append(names, "  "+label)
 		}
 	}
 	l := levs[cur]
-	b.WriteString("\n" + lipgloss.NewStyle().Width(min(w, 80)-6).Foreground(colDim).Render(l.Description+" "+l.Lore) + "\n\n")
-	b.WriteString(sTitle.Render("PREPARATION") + "\n")
-	ready := true
+	width := min(w, 96)
+	dim := lipgloss.NewStyle().Foreground(colDim)
+	list := strings.Join(names, "\n")
+	story := dim.Width(min(w, 80) - 6).Render(l.Description + " " + l.Lore)
+	tips := dim.Width(width - 6).Render("Three phases: TRACK it on sonar with ↑/↓ until it takes the lure. Survive the STRUGGLE — reel as in a fight, and press B to brace just before each charge lands. Then HARPOON its weak point with Space.")
+
+	checklist := []string{sTitle.Render("PREPARATION")}
+	start := sGood.Bold(true).Render("[Enter] pour the chum and begin the hunt")
 	for _, r := range m.g.HuntRequirements(l) {
 		mark := sGood.Render("✓")
 		if !r.Met {
-			mark, ready = sBad.Render("✗"), false
+			mark, start = sBad.Render("✗"), sWarn.Render("Not ready yet.")
 		}
-		b.WriteString(mark + " " + r.Text + "\n")
+		checklist = append(checklist, mark+" "+r.Text)
 	}
-	b.WriteString("\n" + sGold.Render(fmt.Sprintf("Museum bounty: %s cr", commas(l.Rewards.Money))))
+	prep := strings.Join(checklist, "\n")
+	bounty := sGold.Render(fmt.Sprintf("Museum bounty: %s cr", commas(l.Rewards.Money)))
 	if m.g.Player.Defeated(l.ID) {
-		b.WriteString(sDim.Render(" (a third for repeat kills)"))
+		bounty += sDim.Render(" (a third for repeat kills)")
 	}
-	b.WriteString("\n\n")
-	if ready {
-		b.WriteString(sGood.Bold(true).Render("[Enter] pour the chum and begin the hunt"))
-	} else {
-		b.WriteString(sWarn.Render("Not ready yet."))
+
+	// On a small terminal the checklist matters most: drop the tips, then the
+	// story, then the spacing.
+	title := "Leviathan hunt — " + m.g.LocationName()
+	var out string
+	for _, body := range []string{
+		strings.Join([]string{list, story, prep, bounty, start, tips}, "\n\n"),
+		strings.Join([]string{list, story, prep, bounty, start}, "\n\n"),
+		strings.Join([]string{list, prep, bounty, start}, "\n\n"),
+		strings.Join([]string{list, prep, bounty, start}, "\n"),
+	} {
+		out = panel(title, body, width)
+		if lipgloss.Height(out) <= h {
+			break
+		}
 	}
-	b.WriteString("\n\n" + lipgloss.NewStyle().Width(min(w, 96)-6).Foreground(colDim).Render("Three phases: TRACK it on sonar with ↑/↓ until it takes the lure. Survive the STRUGGLE — reel as in a fight, and press B to brace just before each charge lands. Then HARPOON its weak point with Space."))
-	return panel("Leviathan hunt — "+m.g.LocationName(), b.String(), min(w, 96))
+	return out
 }
 
 // ------------------------------------------------------------ encounter ---

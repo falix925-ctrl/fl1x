@@ -166,7 +166,11 @@ func (m Model) viewNav(w, h int) string {
 		chartH = max(8, h/2)
 	}
 	chart := panel("Sea chart", m.renderChart(chartW-4, chartH-3, path), chartW)
-	info := panel("Navigation", m.navInfo(plan, dests, infoW-4), infoW)
+	infoH := h
+	if stacked {
+		infoH = h - lipgloss.Height(chart)
+	}
+	info := panel("Navigation", m.navInfo(plan, dests, infoW-4, infoH-3), infoW)
 	if stacked {
 		return lipgloss.JoinVertical(lipgloss.Left, chart, info)
 	}
@@ -243,7 +247,8 @@ func (m Model) renderChart(vw, vh int, path []world.Point) string {
 
 func hoursMinutes(min int) string { return fmt.Sprintf("%dh%02d", min/60, min%60) }
 
-func (m Model) navInfo(plan *game.CoursePlan, dests []game.Destination, w int) string {
+// navInfo is the text beside the chart, w wide and at most h lines high.
+func (m Model) navInfo(plan *game.CoursePlan, dests []game.Destination, w, h int) string {
 	g := m.g
 	chart := g.Content.Atlas.Chart
 	boat := g.Boat()
@@ -288,7 +293,18 @@ func (m Model) navInfo(plan *game.CoursePlan, dests []game.Destination, w int) s
 			break
 		}
 		cur := min(m.cursor(), len(dests)-1)
-		start, end := window(len(dests), cur, 6)
+		// The route summary must stay visible, so the list takes what is left.
+		summary := planSummary(plan)
+		wrap := lipgloss.NewStyle().Width(w)
+		free := h - lipgloss.Height(wrap.Render(strings.TrimRight(b.String(), "\n")))
+		if summary != "" {
+			free -= lipgloss.Height(wrap.Render(summary))
+			if free > 1 {
+				summary = "\n" + summary // space it from the list
+				free--
+			}
+		}
+		start, end := window(len(dests), cur, max(1, min(6, free)))
 		for i := start; i < end; i++ {
 			d := dests[i]
 			_, dir := world.Bearing(g.World.Pos, d.Pos)
@@ -302,17 +318,22 @@ func (m Model) navInfo(plan *game.CoursePlan, dests []game.Destination, w int) s
 				b.WriteString("  " + label + strings.Repeat(" ", pad) + info + "\n")
 			}
 		}
-		if plan != nil {
-			b.WriteString("\n")
-			if plan.Path != nil {
-				fmt.Fprintf(&b, "Route %.0f nm · ETA %s · %.0f L\n", plan.Nm, hoursMinutes(plan.Minutes), plan.Fuel)
-			}
-			if plan.OK() {
-				b.WriteString(sGood.Render("Course clear. [Enter] to set sail."))
-			} else {
-				b.WriteString(sWarn.Render(plan.Problem))
-			}
-		}
+		b.WriteString(summary)
 	}
 	return strings.TrimRight(b.String(), "\n")
+}
+
+// planSummary gives a plotted course's cost and whether it can be sailed.
+func planSummary(plan *game.CoursePlan) string {
+	if plan == nil {
+		return ""
+	}
+	route := ""
+	if plan.Path != nil {
+		route = fmt.Sprintf("Route %.0f nm · ETA %s · %.0f L\n", plan.Nm, hoursMinutes(plan.Minutes), plan.Fuel)
+	}
+	if plan.OK() {
+		return route + sGood.Render("Course clear. [Enter] to set sail.")
+	}
+	return route + sWarn.Render(plan.Problem)
 }

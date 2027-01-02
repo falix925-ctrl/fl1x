@@ -388,14 +388,17 @@ func (m Model) viewTitle() string {
 func (m Model) viewHeader() string {
 	g := m.g
 	tide, _ := g.World.Tide()
-	left := sTitle.Render("DEEPLINE") + sDim.Render(" │ ") + sText.Render(strings.ToUpper(g.LocationName())) +
-		sDim.Render(fmt.Sprintf("  X:%03d Y:%03d", g.World.Pos.X, g.World.Pos.Y))
+	title := sTitle.Render("DEEPLINE") + sDim.Render(" │ ") + sText.Render(strings.ToUpper(g.LocationName()))
+	left := title + sDim.Render(fmt.Sprintf("  X:%03d Y:%03d", g.World.Pos.X, g.World.Pos.Y))
 	right := sText.Render(fmt.Sprintf("Day %d  %s %s", g.World.Day, g.World.Clock(), strings.ToUpper(g.World.TimeOfDay()))) +
 		sDim.Render(" │ ") + sText.Render(g.Weather().Name)
 	if m.w >= 110 {
 		right += sDim.Render(fmt.Sprintf(" │ Wind %s %dkn │ Tide %s", g.World.WindDir, g.World.WindKnots, tide))
 	} else {
 		right += sDim.Render(" │ Tide " + tide)
+	}
+	if lipgloss.Width(left)+1+lipgloss.Width(right) > m.w {
+		left = title // the navigation screen shows the position too
 	}
 	gap := max(1, m.w-lipgloss.Width(left)-lipgloss.Width(right))
 	return sHeader.Width(m.w).Render(left + strings.Repeat(" ", gap) + right)
