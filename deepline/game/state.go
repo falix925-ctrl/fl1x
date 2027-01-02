@@ -176,8 +176,13 @@ type Game struct {
 }
 
 // New starts a new game for the named angler.
-func New(c *Content, name string) *Game {
-	g := &Game{Content: c, Player: player.New(name), Market: economy.NewMarket(), Quests: quests.NewLog(), rng: newRNG()}
+func New(c *Content, name string) *Game { return NewWithRNG(c, name, newRNG()) }
+
+// NewWithRNG starts a new game with a given random source. Unlike calling
+// SetRNG afterwards, this also covers the opening weather, so the same seed
+// always gives the same game.
+func NewWithRNG(c *Content, name string, rng *rand.Rand) *Game {
+	g := &Game{Content: c, Player: player.New(name), Market: economy.NewMarket(), Quests: quests.NewLog(), rng: rng}
 	home := &c.Atlas.Regions[0]
 	g.World = world.NewState(c.Atlas, home, g.rng)
 	g.World.Discovered[visitKey(home.ID)] = true

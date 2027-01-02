@@ -118,8 +118,7 @@ type bot struct {
 
 func newBot(c *game.Content, skillName string, seed uint64, log bool) *bot {
 	sk := skills[skillName]
-	g := game.New(c, "Bot")
-	g.SetRNG(rand.New(rand.NewPCG(seed, seed*31+7)))
+	g := game.NewWithRNG(c, "Bot", rand.New(rand.NewPCG(seed, seed*31+7)))
 	return &bot{g: g, c: c, sk: sk, skillName: skillName, milestones: map[string]int{}, rng: rand.New(rand.NewPCG(seed^0xABCDEF, seed+99)), log: log,
 		stats: map[string]*spotStat{}, results: map[game.ResultKind]int{}, firsts: map[string]int{},
 		moneyByDay: map[int]int{}, regionDays: map[string]int{}}
@@ -772,8 +771,13 @@ func (b *bot) report() {
 		}
 	}
 	fmt.Println("\nDays started in each location:")
-	for name, d := range b.regionDays {
-		fmt.Printf("   %-16s %d\n", name, d)
+	places := make([]string, 0, len(b.regionDays))
+	for name := range b.regionDays {
+		places = append(places, name)
+	}
+	sort.Strings(places)
+	for _, name := range places {
+		fmt.Printf("   %-16s %d\n", name, b.regionDays[name])
 	}
 	fmt.Println("\nSpot earnings (cr per game hour):")
 	ids := make([]string, 0, len(b.stats))

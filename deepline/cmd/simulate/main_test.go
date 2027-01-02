@@ -1,10 +1,31 @@
 package main
 
 import (
+	"slices"
 	"testing"
 
 	"deepline/game"
 )
+
+// TestSeedIsReproducible: the same seed must play out the same game, or the
+// pacing tests below would pass or fail by luck.
+func TestSeedIsReproducible(t *testing.T) {
+	c, err := game.LoadContent()
+	if err != nil {
+		t.Fatal(err)
+	}
+	play := func() []string {
+		b := newBot(c, "normal", 1, false)
+		b.run(20)
+		return b.timeline
+	}
+	first := play()
+	for range 3 {
+		if !slices.Equal(first, play()) {
+			t.Fatal("the same seed gave a different game")
+		}
+	}
+}
 
 // TestEndgamePacing checks the whole game can be finished — expedition ship,
 // crafting chain and all three leviathans — in a sensible window.
